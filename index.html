@@ -612,6 +612,7 @@ function renderSubjectList(){
 
   $('subEstBox').addEventListener('change', e=>{
     subEst = e.target.checked;
+    if(subEst && subTarget === '') subTarget = '60';
     e.target.closest('.est-toggle').classList.toggle('on', subEst);
     syncHeaderAndFooter();
     updateSubject();
