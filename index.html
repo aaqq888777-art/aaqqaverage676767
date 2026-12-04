@@ -8,6 +8,7 @@
   :root{
     --bg:#f5f7fa; --card:#fff; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ee;
     --brand:#2563eb; --brand-soft:#e8f0fe; --warn:#b45309; --bad:#c62828;
+    --c-dark-red:#7f1d1d; --c-red:#dc2626; --c-blue:#2563eb; --c-yellow:#eab308; --c-green:#16a34a;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -15,10 +16,23 @@
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.35}
   .wrap{max-width:760px;margin:0 auto;padding:10px 12px calc(16px + env(safe-area-inset-bottom))}
 
-  /* 頂部列：左側「標題 + 下拉選單」，右側「段考（開關）學期」 */
+  /* 頂部列：左側「頁面切換選單 + (年級選單)」，右側「模式切換開關」 */
   header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .head-left{display:flex;align-items:center;gap:8px}
-  h1{font-size:18px;margin:0;white-space:nowrap}
+  .head-left{display:flex;align-items:center;gap:6px}
+
+  /* 頁面切換下拉選單 */
+  .page-select{
+    appearance:none;-webkit-appearance:none;
+    height:32px;padding:0 26px 0 6px;
+    font:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    background-color:transparent;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231f2933' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 6px center;background-size:14px;
+    border:1px solid transparent;border-radius:8px;cursor:pointer;
+    transition:background-color .15s, border-color .15s;
+  }
+  .page-select:hover{background-color:var(--card);border-color:#cbd5df}
+  .page-select:focus{outline:2px solid var(--brand);outline-offset:-1px;background-color:var(--card)}
 
   /* 精巧下拉選單 */
   .grade-select{
@@ -34,25 +48,50 @@
   .grade-select:hover{border-color:var(--brand)}
   .grade-select:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
 
-  /* 段考（開關）學期 雙向切換 */
+  /* 雙向切換開關（共用樣式：段考/學期） */
   .mode{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;
     white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 9px;height:32px;margin-left:auto}
   .mode .lbl{font-weight:500;transition:color .2s}
   .mode .lbl.on{color:var(--brand);font-weight:700}
   .switch{position:relative;width:36px;height:20px;background:var(--brand);border-radius:10px;transition:.2s;flex:none}
   .switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-  #modeBox{position:absolute;opacity:0;pointer-events:none}
-  #modeBox:checked + .switch::after{left:18px}
-  #modeBox:focus-visible + .switch{outline:2px solid var(--brand);outline-offset:2px}
+  .mode input{position:absolute;opacity:0;pointer-events:none}
+  .mode input:checked + .switch::after{left:18px}
+  .mode input:focus-visible + .switch{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* 單顆開關（高二自然科切換） */
+  .pill-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none;
+    white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 11px;height:32px;margin-left:auto;transition:border-color .2s,color .2s}
+  .pill-toggle.on{color:var(--brand);border-color:#93c5fd;background:#f8fbff}
+  .pill-toggle input{position:absolute;opacity:0;pointer-events:none}
+  .pill-sw{position:relative;width:34px;height:19px;background:#cbd5df;border-radius:10px;transition:.2s;flex:none}
+  .pill-sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .pill-toggle input:checked + .pill-sw{background:var(--brand)}
+  .pill-toggle input:checked + .pill-sw::after{left:17px}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .grp{padding:5px 12px;font-size:12px;letter-spacing:.05em;color:var(--muted);background:#f0f3f7;border-bottom:1px solid var(--line)}
+  /* 群組標題列：左側文字，右側放「目標估算」開關 */
+  .grp{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;font-size:12px;letter-spacing:.05em;color:var(--muted);background:#f0f3f7;border-bottom:1px solid var(--line);min-height:30px}
+
+  /* 「目標估算」開關 */
+  .est-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .est-toggle.on{color:var(--brand)}
+  .est-sw{position:relative;width:32px;height:18px;background:#cbd5df;border-radius:9px;transition:.2s;flex:none}
+  .est-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .est-toggle input{position:absolute;opacity:0;pointer-events:none}
+  .est-toggle input:checked + .est-sw{background:var(--brand)}
+  .est-toggle input:checked + .est-sw::after{left:16px}
 
   /* 超緊湊表格列：勾選框 | 科目+學分 | 佔比&加分(單行) | 分數框 */
   .row{display:grid;grid-template-columns:20px 1fr auto 88px;align-items:center;gap:8px;
     padding:5px 12px;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:0}
   .row.off{opacity:.45}
+  /* 單科計算列（無勾選框）：項目+比例 | 貢獻分&佔比 | 分數框 */
+  .row.sub-row{grid-template-columns:1fr auto 96px;padding:7px 12px}
+  /* 百分比計算列：項目名稱 | 輔助說明 | 數值框 */
+  .row.rank-row{grid-template-columns:1fr auto 112px;padding:8px 12px}
+
   .chk{width:19px;height:19px;accent-color:var(--brand);cursor:pointer;margin:0}
   .name{font-weight:500;font-size:15px;word-break:break-word;line-height:1.25}
   .cr{display:inline-block;margin-left:5px;font-size:11px;color:var(--brand);background:var(--brand-soft);
@@ -70,14 +109,45 @@
   .score:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
   .score.bad{border-color:var(--bad);background:#fff4f4}
   .score:disabled{background:#f1f3f5}
-  .hint{font-size:12px;color:var(--muted);padding:7px 12px;border-top:1px solid var(--line);background:#fafbfc}
+  /* 估算模式下的待填欄位提示 */
+  .score.est-target{border-style:dashed;border-color:#93c5fd;background:#f8fafc}
+  .score.est-target::placeholder{color:var(--brand);font-size:12.5px;font-weight:600;opacity:.9}
+
+  .hint{font-size:12px;color:var(--muted);padding:7px 12px;border-top:1px solid var(--line);background:#fafbfc;line-height:1.5}
+
+  /* 百分比計算區的區間表格 */
+  .tier-box{padding:8px 12px;border-top:1px solid var(--line);background:#fafbfc}
+  .tier-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+  .tier-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:5px}
+  .tier-item{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 6px;text-align:center;font-size:11.5px;line-height:1.25}
+  .tier-item.hit{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand)}
+  .tier-item b{display:block;color:var(--brand);font-size:12px}
+  .tier-item span{color:var(--muted);font-size:11px}
 
   .sum{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
     display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .avg{font-size:30px;font-weight:700;color:var(--brand);line-height:1}
+  .avg{font-size:30px;font-weight:700;color:var(--brand);line-height:1;transition:color .2s}
   .avg small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:3px}
+
+  /* 分數區間顏色 */
+  .c-dark-red{color:var(--c-dark-red) !important}
+  .c-red{color:var(--c-red) !important}
+  .c-blue{color:var(--c-blue) !important}
+  .c-yellow{color:var(--c-yellow) !important;text-shadow:0 0 1px rgba(133,77,14,.28)}
+  .c-green{color:var(--c-green) !important}
+
+  /* 估算目標輸入框（取代左下角加權平均位置） */
+  .target-box{display:flex;flex-direction:column;gap:4px}
+  .target-box small{font-size:12px;font-weight:600;color:var(--brand)}
+  .target-input{width:110px;height:36px;padding:0 10px;border:2px solid var(--brand);border-radius:9px;
+    font:inherit;font-size:18px;font-weight:700;text-align:right;background:#fff;-moz-appearance:textfield;appearance:textfield}
+  .target-input::-webkit-outer-spin-button,.target-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .target-input:focus{outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+  .target-input.bad{border-color:var(--bad);background:#fff4f4}
+
   .meta{font-size:12px;color:var(--muted);line-height:1.5;text-align:right}
   .meta .warn{color:var(--warn)}
+  .meta .req-score{font-size:14px;font-weight:700}
   .actions{margin-top:8px;text-align:right}
   .ghost{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 12px;min-height:32px;border-radius:8px;
     font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation}
@@ -86,8 +156,11 @@
   /* ===== 手機版 ===== */
   @media (max-width:600px){
     .wrap{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
-    h1{font-size:17px}
+    .page-select{font-size:14.5px;padding:0 24px 0 5px}
     .row{grid-template-columns:19px 1fr auto 78px;gap:6px;padding:4px 9px}
+    .row.sub-row{grid-template-columns:1fr auto 84px;padding:6px 10px}
+    .row.rank-row{grid-template-columns:1fr auto 96px;padding:7px 10px}
+    .tier-grid{grid-template-columns:repeat(3, 1fr)}
     .name{font-size:14.5px}
     .cr{margin-left:4px;padding:0 4px;font-size:11px}
     .share{flex-direction:column;align-items:flex-end;gap:0;line-height:1.15}
@@ -97,13 +170,17 @@
     .sum{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 6px 20px rgba(15,23,42,.18);
       padding:8px 12px;z-index:5}
     .avg{font-size:28px}
+    .target-input{width:96px;height:34px;font-size:17px}
     .meta{font-size:11.5px;line-height:1.4}
   }
   @media (max-width:360px){
-    h1{font-size:16px}
+    .page-select{font-size:13.5px;padding:0 22px 0 4px}
     .grade-select{font-size:12.5px;padding:0 20px 0 8px}
-    .mode{font-size:12.5px;padding:3px 7px;gap:4px}
+    .mode,.pill-toggle{font-size:12px;padding:3px 7px;gap:4px}
     .row{grid-template-columns:18px 1fr auto 72px;gap:4px;padding:4px 7px}
+    .row.sub-row{grid-template-columns:1fr auto 76px}
+    .row.rank-row{grid-template-columns:1fr auto 84px}
+    .tier-grid{grid-template-columns:repeat(2, 1fr)}
   }
 </style>
 </head>
@@ -111,14 +188,27 @@
 <div class="wrap">
   <header>
     <div class="head-left">
-      <h1>加權分數計算</h1>
+      <select id="pageSelect" class="page-select" aria-label="選擇計算功能">
+        <option value="weighted">加權分數計算</option>
+        <option value="subject">科目成績計算</option>
+        <option value="percent">%數計算</option>
+      </select>
       <select id="gradeSelect" class="grade-select" aria-label="選擇年級與類組"></select>
     </div>
-    <label class="mode" title="切換段考或全學期科目">
+
+    <!-- 加權分數計算頁面的右側開關 -->
+    <label class="mode" id="weightedModeLabel" title="切換段考或全學期科目">
       <span class="lbl on" id="lblExam">段考</span>
       <input type="checkbox" id="modeBox">
       <span class="switch"></span>
       <span class="lbl" id="lblSem">學期</span>
+    </label>
+
+    <!-- 科目成績計算頁面的右側按鈕（高二自然科比例切換） -->
+    <label class="pill-toggle" id="natToggleLabel" style="display:none" title="切換高二自然科比例 (15+15+20+50)">
+      <span>高二自然科</span>
+      <input type="checkbox" id="natBox">
+      <span class="pill-sw"></span>
     </label>
   </header>
 
@@ -127,15 +217,17 @@
   <div class="actions"><button class="ghost" id="clear">清除本頁分數</button></div>
 
   <div class="sum">
-    <div class="avg"><small>加權平均</small><span id="avg">—</span></div>
+    <div class="avg" id="avgBox"><small id="avgLabel">加權平均</small><span id="avg">—</span></div>
+    <div class="target-box" id="targetBox" style="display:none">
+      <small id="targetLabel">目標平均</small>
+      <input class="target-input" id="targetInput" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="輸入目標">
+    </div>
     <div class="meta" id="meta"></div>
   </div>
 </div>
 
 <script>
-/* ===== 科目資料 =====
-   exam:true 的科目 = 段考模式會出現的科目
-   pair:['地理','生活科技'] = 上下學期對開，其中一科填了分數，另一科自動隱藏 */
+/* ===== 科目資料（加權分數計算）===== */
 const S = (n,c,exam)=>({n,c,exam:!!exam});
 
 const GRADES = [
@@ -152,27 +244,53 @@ const GRADES = [
   { id:'g3b', name:'高三上(二類)', subjects:[
     S('國文',4,1),S('英文',4,1),S('數甲',4,1),
     S('選修物理(1)',2,1),S('選修物理(2)',2,1),S('選修化學(1)',2,1),S('選修化學(2)',2,1),
-    S('體育',2),S('未來進路與生涯進路',2),S('進階程式設計',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣自由選',2)
+    S('體育',2),S('未來進路與生涯進路',2),S('進階程式設計',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣自由選',2),
+    S('藝術生活',1),S('音樂',1)
   ]},
   { id:'g3c', name:'高三上(三類)', subjects:[
     S('國文',4,1),S('英文',4,1),S('數甲',4,1),
     S('選修生物(1)',2,1),S('選修生物(2)',2,1),S('選修化學(1)',2,1),S('選修化學(2)',2,1),
-    S('體育',2),S('未來進路與生涯進路',2),S('安全教育與傷害防護',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣與補強自由選',2)
+    S('體育',2),S('未來進路與生涯進路',2),S('安全教育與傷害防護',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣與補強自由選',2),
+    S('藝術生活',1),S('音樂',1)
   ]},
   { id:'g3a', name:'高三上(一類)', subjects:[
     S('國文',4,1),S('英文',4,1),S('數乙',4,1),
     S('選修歷史',3,1),S('選修地理',3,1),S('選修公民',3,1),
-    S('體育',2),S('未來進路與生涯進路(1)',2),S('未來進路與生涯進路(2)',2),S('英文作文',2),S('藝能加深加廣',2),S('科技應用專題',1)
+    S('體育',2),S('未來進路與生涯進路',2),S('英文作文',2),S('藝能加深加廣',2),S('科技應用專題',1),
+    S('藝術生活',1),S('音樂',1)
   ]}
 ];
 
-/* ===== 狀態 ===== */
-let state = {};
-let curId = GRADES[0].id;
-let examMode = true; // 預設為段考模式
-const KEY = 'weighted_score_v2';
+/* ===== 單科學期成績項目 ===== */
+const SUB_ITEMS = [
+  { id:'e1', name:'第一次段考', w0:20, w1:15 },
+  { id:'e2', name:'第二次段考', w0:20, w1:15 },
+  { id:'e3', name:'期末考（第三次段考）', w0:20, w1:20 },
+  { id:'daily', name:'平時成績', w0:40, w1:50 }
+];
 
-/* ===== Cookie 儲存（備用：localStorage）===== */
+/* ===== 狀態 ===== */
+let pageMode = 'weighted'; // 'weighted' | 'subject' | 'percent'
+let state = {};
+let targetMap = {};
+let curId = GRADES[0].id;
+let examMode = true;
+let estMode = false;
+
+// 科目成績計算狀態
+let natMode = false;
+let subEst = false;
+let subScores = { e1:'', e2:'', e3:'', daily:'' };
+let subTarget = '';
+
+// %數計算狀態（繁星推薦排名百分比）
+let rankData = { pnum:'', rank:'' };
+let rankEst = false;
+let rankTarget = '';
+
+const KEY = 'weighted_score_v7';
+
+/* ===== 儲存（localStorage + Cookie 備援）===== */
 function getCookie(){
   try{
     const m = document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
@@ -185,47 +303,36 @@ function setCookie(v){
     document.cookie = KEY+'='+encodeURIComponent(v)+'; max-age=31536000; path=/'+attr;
   }catch(e){}
 }
-function encode(){
-  const body = GRADES.map(g=>g.subjects.map(s=>{
-    const o = (state[g.id]||{})[s.n];
-    if(!o) return '';
-    return (o.on?'':'x') + (/^[0-9.]*$/.test(o.v||'') ? (o.v||'') : '');
-  }).join('|')).join('~');
-  return GRADES.findIndex(g=>g.id===curId) + ',' + (examMode?1:0) + '#' + body;
-}
-function decode(str){
-  const [head, body] = str.split('#');
-  const [ci, em] = head.split(',');
-  const gi = parseInt(ci,10);
-  if(GRADES[gi]) curId = GRADES[gi].id;
-  examMode = em==='1';
-  state = {};
-  (body||'').split('~').forEach((gs,i)=>{
-    const g = GRADES[i]; if(!g) return;
-    state[g.id] = {};
-    gs.split('|').forEach((t,j)=>{
-      const s = g.subjects[j]; if(!s || t==='') return;
-      const off = t[0]==='x';
-      state[g.id][s.n] = {on:!off, v: off ? t.slice(1) : t};
-    });
-  });
-}
-
-let loaded = false;
-const ck = getCookie();
-if(ck){ try{ decode(ck); loaded = true; }catch(e){} }
-if(!loaded){
-  try{
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(saved){ state = saved.state||{};
-      if(typeof saved.examMode === 'boolean') examMode = saved.examMode;
-      if(GRADES.some(g=>g.id===saved.curId)) curId = saved.curId; }
-  }catch(e){}
-}
 function save(){
-  setCookie(encode());
-  try{ localStorage.setItem(KEY, JSON.stringify({state,curId,examMode})); }catch(e){}
+  const payload = { pageMode, state, targetMap, curId, examMode, estMode, natMode, subEst, subScores, subTarget, rankData, rankEst, rankTarget };
+  const str = JSON.stringify(payload);
+  try{ localStorage.setItem(KEY, str); }catch(e){}
+  if(str.length < 3800) setCookie(str);
 }
+function load(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+  if(!saved){
+    const ck = getCookie();
+    if(ck){ try{ saved = JSON.parse(ck); }catch(e){} }
+  }
+  if(saved){
+    if(['weighted','subject','percent'].includes(saved.pageMode)) pageMode = saved.pageMode;
+    state = saved.state || {};
+    targetMap = saved.targetMap || {};
+    if(GRADES.some(g=>g.id===saved.curId)) curId = saved.curId;
+    if(typeof saved.examMode === 'boolean') examMode = saved.examMode;
+    if(typeof saved.estMode === 'boolean') estMode = saved.estMode;
+    if(typeof saved.natMode === 'boolean') natMode = saved.natMode;
+    if(typeof saved.subEst === 'boolean') subEst = saved.subEst;
+    if(saved.subScores) subScores = Object.assign({e1:'',e2:'',e3:'',daily:''}, saved.subScores);
+    if(typeof saved.subTarget === 'string') subTarget = saved.subTarget;
+    if(saved.rankData) rankData = Object.assign({pnum:'',rank:''}, saved.rankData);
+    if(typeof saved.rankEst === 'boolean') rankEst = saved.rankEst;
+    if(typeof saved.rankTarget === 'string') rankTarget = saved.rankTarget;
+  }
+}
+load();
 
 const grade = ()=>GRADES.find(g=>g.id===curId);
 function st(name){
@@ -235,7 +342,32 @@ function st(name){
 const hasScore = name => { const v = st(name).v; return v!=='' && !isNaN(parseFloat(v)); };
 const validScore = v => v!=='' && !isNaN(parseFloat(v)) && parseFloat(v)>=0 && parseFloat(v)<=100;
 
-/* 目前畫面上看得到的科目 */
+/* 分數區間顏色：<40 深紅 | <60 紅 | 60~<75 藍 | 75~<85 黃 | >=85 綠 */
+function scoreColorClass(val){
+  if(val < 40) return 'c-dark-red';
+  if(val < 60) return 'c-red';
+  if(val < 75) return 'c-blue';
+  if(val < 85) return 'c-yellow';
+  return 'c-green';
+}
+function applyScoreColor(el, val){
+  el.classList.remove('c-dark-red','c-red','c-blue','c-yellow','c-green');
+  if(val !== null && !isNaN(val)) el.classList.add(scoreColorClass(val));
+}
+
+/* 繁星百分比顏色：<=5% 綠 | <=15% 藍 | <=30% 黃 | <=50% 紅 | >50% 深紅 */
+function pctColorClass(pct){
+  if(pct <= 5) return 'c-green';
+  if(pct <= 15) return 'c-blue';
+  if(pct <= 30) return 'c-yellow';
+  if(pct <= 50) return 'c-red';
+  return 'c-dark-red';
+}
+function applyPctColor(el, pct){
+  el.classList.remove('c-dark-red','c-red','c-blue','c-yellow','c-green');
+  if(pct !== null && !isNaN(pct)) el.classList.add(pctColorClass(pct));
+}
+
 function visible(){
   const g = grade();
   let list = examMode ? g.subjects.filter(s=>s.exam) : g.subjects.slice();
@@ -248,24 +380,67 @@ function visible(){
 }
 const sig = ()=>visible().map(s=>s.n).join('|');
 
-/* ===== 畫面 ===== */
+/* ===== UI 控制 ===== */
 const $ = id=>document.getElementById(id);
 const fmt = (x,d)=>Number(x).toFixed(d);
 
 function renderSelect(){
-  const sel = $('gradeSelect');
-  sel.innerHTML = GRADES.map(g=>
+  $('gradeSelect').innerHTML = GRADES.map(g=>
     `<option value="${g.id}" ${g.id===curId?'selected':''}>${g.name}</option>`).join('');
 }
 
-function syncModeUI(){
-  // checkbox 未勾選 = 段考(左)，勾選 = 學期(右)
-  $('modeBox').checked = !examMode;
-  $('lblExam').classList.toggle('on', examMode);
-  $('lblSem').classList.toggle('on', !examMode);
+function syncHeaderAndFooter(){
+  $('pageSelect').value = pageMode;
+  const isW = pageMode === 'weighted';
+  const isS = pageMode === 'subject';
+  const isP = pageMode === 'percent';
+
+  $('gradeSelect').style.display = isW ? '' : 'none';
+  $('weightedModeLabel').style.display = isW ? 'inline-flex' : 'none';
+  $('natToggleLabel').style.display = isS ? 'inline-flex' : 'none';
+
+  $('clear').textContent = isW ? '清除本頁分數' : (isS ? '清除科目分數' : '清除輸入資料');
+  $('targetInput').classList.remove('bad');
+
+  if(isW){
+    $('modeBox').checked = !examMode;
+    $('lblExam').classList.toggle('on', examMode);
+    $('lblSem').classList.toggle('on', !examMode);
+
+    $('avgLabel').textContent = '加權平均';
+    $('targetLabel').textContent = '目標平均';
+    $('avgBox').style.display = estMode ? 'none' : '';
+    $('targetBox').style.display = estMode ? 'flex' : 'none';
+    $('targetInput').placeholder = '輸入目標';
+    $('targetInput').min = '0';
+    $('targetInput').max = '100';
+    $('targetInput').value = targetMap[curId] || '';
+  }else if(isS){
+    $('natBox').checked = natMode;
+    $('natToggleLabel').classList.toggle('on', natMode);
+
+    $('avgLabel').textContent = '學期總成績';
+    $('targetLabel').textContent = '目標學期成績';
+    $('avgBox').style.display = subEst ? 'none' : '';
+    $('targetBox').style.display = subEst ? 'flex' : 'none';
+    $('targetInput').placeholder = '輸入目標';
+    $('targetInput').min = '0';
+    $('targetInput').max = '100';
+    $('targetInput').value = subTarget;
+  }else{
+    $('avgLabel').textContent = '繁星百分比';
+    $('targetLabel').textContent = '目標百分比 (%)';
+    $('avgBox').style.display = rankEst ? 'none' : '';
+    $('targetBox').style.display = rankEst ? 'flex' : 'none';
+    $('targetInput').placeholder = '如 5';
+    $('targetInput').min = '1';
+    $('targetInput').max = '100';
+    $('targetInput').value = rankTarget;
+  }
 }
 
-function renderList(){
+/* ===== 頁面一：加權分數計算 ===== */
+function renderWeightedList(){
   const vis = visible();
   const exam = vis.filter(s=>s.exam), other = vis.filter(s=>!s.exam);
   let html = '';
@@ -278,23 +453,40 @@ function renderList(){
       <input class="score" type="number" inputmode="decimal" min="0" max="100" step="any"
         placeholder="分數" value="${o.v}" ${o.on?'':'disabled'} aria-label="${s.n}分數">
     </div>`;}).join('');
-  html += `<div class="grp">段考科目</div>` + rows(exam);
-  if(!examMode && other.length) html += `<div class="grp">其他科目</div>` + rows(other);
+
+  html += `<div class="grp">
+    <span>段考科目</span>
+    <label class="est-toggle ${estMode?'on':''}" title="開啟後可在左下角輸入目標平均，反推未填科目所需分數">
+      <span>目標估算</span>
+      <input type="checkbox" id="estBox" ${estMode?'checked':''}>
+      <span class="est-sw"></span>
+    </label>
+  </div>` + rows(exam);
+
+  if(!examMode && other.length) html += `<div class="grp"><span>其他科目</span></div>` + rows(other);
   const g = grade();
   if(!examMode && g.pair){
     html += `<div class="hint">「${g.pair[0]}」與「${g.pair[1]}」上下學期對開：填了其中一科的分數，另一科會自動隱藏。</div>`;
   }
   $('list').innerHTML = html;
-  update();
+
+  $('estBox').addEventListener('change', e=>{
+    estMode = e.target.checked;
+    e.target.closest('.est-toggle').classList.toggle('on', estMode);
+    syncHeaderAndFooter();
+    updateWeighted();
+    if(estMode) $('targetInput').focus();
+  });
+
+  updateWeighted();
 }
 
-/* 只更新數字，不重建畫面 */
-function update(){
+function updateWeighted(){
   const g = grade(), vis = visible();
   const pair = (!examMode && g.pair) ? g.pair : null;
   const inPair = n => pair && pair.includes(n);
 
-  let total = 0, pairCounted = false, slots = 0, unfilled = 0;
+  let total = 0, pairCounted = false, slots = 0, unfilled = 0, unfilledCredits = 0;
   vis.forEach(s=>{
     if(!st(s.n).on) return;
     if(inPair(s.n)){
@@ -302,7 +494,11 @@ function update(){
       pairCounted = true;
     }
     total += s.c; slots++;
-    if(!validScore(st(s.n).v) && !(inPair(s.n) && pair.some(p=>validScore(st(p).v)))) unfilled++;
+    const filled = validScore(st(s.n).v) || (inPair(s.n) && pair.some(p=>validScore(st(p).v)));
+    if(!filled){
+      unfilled++;
+      unfilledCredits += s.c;
+    }
   });
 
   let sumW = 0, sumC = 0, bad = 0;
@@ -312,6 +508,15 @@ function update(){
     if(o.on && validScore(o.v)){ sumW += parseFloat(o.v)*s.c; sumC += s.c; }
   });
 
+  const tRaw = targetMap[curId] || '';
+  const tOk = validScore(tRaw);
+  $('targetInput').classList.toggle('bad', estMode && tRaw!=='' && !tOk);
+
+  let reqAvg = null;
+  if(estMode && tOk && unfilledCredits > 0){
+    reqAvg = (parseFloat(tRaw) * total - sumW) / unfilledCredits;
+  }
+
   rowsEl.forEach(row=>{
     const n = row.dataset.n, s = g.subjects.find(x=>x.n===n), o = st(n);
     const input = row.querySelector('.score');
@@ -319,6 +524,17 @@ function update(){
     const okV = validScore(o.v);
     input.classList.toggle('bad', o.on && o.v!=='' && !okV);
     if(o.on && o.v!=='' && !okV) bad++;
+
+    const isEstEmpty = estMode && o.on && o.v==='';
+    input.classList.toggle('est-target', isEstEmpty);
+    if(isEstEmpty && reqAvg !== null){
+      if(reqAvg <= 0) input.placeholder = '已達標';
+      else if(reqAvg > 100) input.placeholder = fmt(reqAvg,1)+'!';
+      else input.placeholder = '需'+fmt(reqAvg,1);
+    }else{
+      input.placeholder = '分數';
+    }
+
     if(o.on && okV && total>0 && sumW>0){
       const pts = parseFloat(o.v)*s.c/total;
       const pct = fmt(parseFloat(o.v)*s.c/sumW*100,1) + '%';
@@ -328,56 +544,436 @@ function update(){
     }
   });
 
-  $('avg').textContent = sumC>0 ? fmt(sumW/sumC,2) : '—';
+  const avgEl = $('avg');
   let meta = `計入 ${slots} 科 ／ ${total} 學分`;
-  if(unfilled>0) meta += `<br><span class="warn">尚有 ${unfilled} 科未填分數</span>`;
+
+  if(!estMode){
+    if(sumC > 0){
+      const avgVal = sumW / sumC;
+      avgEl.textContent = fmt(avgVal, 2);
+      applyScoreColor(avgEl, avgVal);
+    }else{
+      avgEl.textContent = '—';
+      applyScoreColor(avgEl, null);
+    }
+    if(unfilled>0) meta += `<br><span class="warn">尚有 ${unfilled} 科未填分數</span>`;
+  }else{
+    if(tRaw === ''){
+      meta += `<br><span class="warn">請在左下角輸入目標平均</span>`;
+    }else if(!tOk){
+      meta += `<br><span class="warn">目標分數需介於 0～100</span>`;
+    }else if(unfilledCredits === 0){
+      const curAvg = sumC > 0 ? sumW / sumC : 0;
+      const cls = scoreColorClass(curAvg);
+      const diff = curAvg - parseFloat(tRaw);
+      meta += `<br>所有科目皆已填寫（目前 <b class="${cls}">${fmt(curAvg,2)}</b>，${diff>=0?'超過目標 +'+fmt(diff,2):'差目標 '+fmt(diff,2)}）`;
+    }else{
+      const cls = scoreColorClass(Math.max(0, reqAvg));
+      if(reqAvg <= 0){
+        meta += `<br><span class="req-score c-green">已達標！</span>（其餘 ${unfilled} 科 0 分也超過）`;
+      }else if(reqAvg > 100){
+        meta += `<br>其餘 ${unfilled} 科平均需 <span class="req-score ${cls}">${fmt(reqAvg,2)}</span> 分（超過滿分）`;
+      }else{
+        meta += `<br>其餘 ${unfilled} 科平均需 <span class="req-score ${cls}">${fmt(reqAvg,2)}</span> 分`;
+      }
+    }
+  }
+
   if(bad>0) meta += `<br><span class="warn">分數需介於 0～100</span>`;
   $('meta').innerHTML = meta;
   save();
 }
 
+/* ===== 頁面二：科目成績計算 ===== */
+function renderSubjectList(){
+  const ratioText = natMode ? '高二自然科比例 (15 / 15 / 20 / 50)' : '一般比例 (20 / 20 / 20 / 40)';
+  let html = `<div class="grp">
+    <span>${ratioText}</span>
+    <label class="est-toggle ${subEst?'on':''}" title="開啟後可輸入目標成績，反推未填段考或平時成績需要幾分">
+      <span>目標估算</span>
+      <input type="checkbox" id="subEstBox" ${subEst?'checked':''}>
+      <span class="est-sw"></span>
+    </label>
+  </div>`;
+
+  html += SUB_ITEMS.map(it=>{
+    const w = natMode ? it.w1 : it.w0;
+    const val = subScores[it.id] || '';
+    return `<div class="row sub-row" data-sub="${it.id}">
+      <div class="name">${it.name}<span class="cr">${w}%</span></div>
+      <div class="share"></div>
+      <input class="score" type="number" inputmode="decimal" min="0" max="100" step="any"
+        placeholder="分數" value="${val}" aria-label="${it.name}分數">
+    </div>`;
+  }).join('');
+
+  html += `<div class="hint">切換右上角「高二自然科」可轉換為 15% + 15% + 20% + 50%；開啟「目標估算」可反推未考項目所需分數。</div>`;
+  $('list').innerHTML = html;
+
+  $('subEstBox').addEventListener('change', e=>{
+    subEst = e.target.checked;
+    e.target.closest('.est-toggle').classList.toggle('on', subEst);
+    syncHeaderAndFooter();
+    updateSubject();
+    if(subEst) $('targetInput').focus();
+  });
+
+  updateSubject();
+}
+
+function updateSubject(){
+  let sumPts = 0, sumW = 0, unfilledW = 0, unfilledNames = [], bad = 0;
+
+  SUB_ITEMS.forEach(it=>{
+    const w = natMode ? it.w1 : it.w0;
+    const v = subScores[it.id] || '';
+    if(validScore(v)){
+      sumPts += parseFloat(v) * (w / 100);
+      sumW += w;
+    }else{
+      unfilledW += w;
+      unfilledNames.push(it.name.replace('（第三次段考）',''));
+    }
+  });
+
+  const tOk = validScore(subTarget);
+  $('targetInput').classList.toggle('bad', subEst && subTarget!=='' && !tOk);
+
+  let reqScore = null;
+  if(subEst && tOk && unfilledW > 0){
+    reqScore = (parseFloat(subTarget) - sumPts) / (unfilledW / 100);
+  }
+
+  Array.from(document.querySelectorAll('#list .row.sub-row')).forEach(row=>{
+    const id = row.dataset.sub;
+    const it = SUB_ITEMS.find(x=>x.id===id);
+    const w = natMode ? it.w1 : it.w0;
+    const v = subScores[id] || '';
+    const input = row.querySelector('.score');
+    const share = row.querySelector('.share');
+    const okV = validScore(v);
+
+    input.classList.toggle('bad', v!=='' && !okV);
+    if(v!=='' && !okV) bad++;
+
+    const isEstEmpty = subEst && v==='';
+    input.classList.toggle('est-target', isEstEmpty);
+    if(isEstEmpty && reqScore !== null){
+      if(reqScore <= 0) input.placeholder = '已達標';
+      else if(reqScore > 100) input.placeholder = fmt(reqScore,1)+'!';
+      else input.placeholder = '需'+fmt(reqScore,1);
+    }else{
+      input.placeholder = '分數';
+    }
+
+    if(okV){
+      const pts = parseFloat(v) * (w / 100);
+      const pct = sumPts > 0 ? fmt(pts / sumPts * 100, 1) + '%' : '';
+      share.innerHTML = `<span class="s">+${fmt(pts,2)}分</span><span class="p">${pct}</span>`;
+    }else{
+      share.innerHTML = '';
+    }
+  });
+
+  const avgEl = $('avg');
+  let meta = `已計入 ${sumW}% ／ 總比重 100%`;
+
+  if(!subEst){
+    if(sumW > 0){
+      avgEl.textContent = fmt(sumPts, 2);
+      applyScoreColor(avgEl, sumPts);
+    }else{
+      avgEl.textContent = '—';
+      applyScoreColor(avgEl, null);
+    }
+    if(unfilledNames.length > 0){
+      meta += `<br><span class="warn">未填：${unfilledNames.join('、')}（剩 ${unfilledW}%）</span>`;
+    }
+  }else{
+    if(subTarget === ''){
+      meta += `<br><span class="warn">請在左下角輸入目標學期成績</span>`;
+    }else if(!tOk){
+      meta += `<br><span class="warn">目標分數需介於 0～100</span>`;
+    }else if(unfilledW === 0){
+      const cls = scoreColorClass(sumPts);
+      const diff = sumPts - parseFloat(subTarget);
+      meta += `<br>所有項目皆已填寫（總分 <b class="${cls}">${fmt(sumPts,2)}</b>，${diff>=0?'超過目標 +'+fmt(diff,2):'差目標 '+fmt(diff,2)}）`;
+    }else{
+      const targetLabel = unfilledNames.length === 1 ? `「${unfilledNames[0]}」` : `剩餘 ${unfilledNames.length} 項平均`;
+      const cls = scoreColorClass(Math.max(0, reqScore));
+      const maxPossible = sumPts + unfilledW;
+      if(reqScore <= 0){
+        meta += `<br><span class="req-score c-green">已達標！</span>（${targetLabel} 0 分也超過）`;
+      }else if(reqScore > 100){
+        if(maxPossible < 40){
+          meta += `<br><span class="req-score c-dark-red">神仙難救！滿分也摸不到 40 分，重補修見</span>（最高 ${fmt(maxPossible,2)} 分）`;
+        }else if(maxPossible < 60){
+          meta += `<br><span class="req-score c-red">及格無望！就算考滿分也得準備補考囉</span>（最高 ${fmt(maxPossible,2)} 分）`;
+        }else{
+          meta += `<br>${targetLabel}需 <span class="req-score ${cls}">${fmt(reqScore,2)}</span> 分（超過滿分，最高 ${fmt(maxPossible,2)} 分）`;
+        }
+      }else{
+        meta += `<br>${targetLabel}需 <span class="req-score ${cls}">${fmt(reqScore,2)}</span> 分`;
+      }
+    }
+  }
+
+  if(bad>0) meta += `<br><span class="warn">分數需介於 0～100</span>`;
+  $('meta').innerHTML = meta;
+  save();
+}
+
+/* ===== 頁面三：%數計算（繁星排名百分比試算）===== */
+// 繁星推薦規則：名次百分比 = ceil(名次 / 總人數 * 100)，若名次重疊取最有利名次；並可反推該百分比之名次區間
+function calcRankInfo(pnum, rank){
+  const exact = (rank / pnum) * 100;
+  const pct = Math.min(100, Math.max(1, Math.ceil(exact - 1e-9)));
+  const minR = pct === 1 ? 1 : Math.floor(((pct - 1) * pnum) / 100 + 1e-9) + 1;
+  const maxR = Math.min(pnum, Math.floor((pct * pnum) / 100 + 1e-9));
+  return { pct, exact, minR, maxR };
+}
+
+function renderPercentList(){
+  let html = `<div class="grp">
+    <span>繁星排名百分比試算</span>
+    <label class="est-toggle ${rankEst?'on':''}" title="開啟後輸入總人數與目標百分比，反推需要考到第幾名">
+      <span>目標反推</span>
+      <input type="checkbox" id="rankEstBox" ${rankEst?'checked':''}>
+      <span class="est-sw"></span>
+    </label>
+  </div>`;
+
+  html += `
+    <div class="row rank-row" data-rk="pnum">
+      <div class="name">總人數<span class="cr">全校/類組</span></div>
+      <div class="share" id="pnumShare"></div>
+      <input class="score" type="number" inputmode="numeric" min="1" step="1"
+        placeholder="人數" value="${rankData.pnum}" aria-label="總人數">
+    </div>
+    <div class="row rank-row" data-rk="rank" id="rankInputRow">
+      <div class="name">排名<span class="cr">校排/組排</span></div>
+      <div class="share" id="rankShare"></div>
+      <input class="score" type="number" inputmode="numeric" min="1" step="1"
+        placeholder="名次" value="${rankData.rank}" aria-label="排名">
+    </div>
+  `;
+
+  html += `<div id="tierArea"></div>`;
+  html += `<div class="hint">1. 依大學繁星推薦規則採無條件進位（1%～100%），區間名次如有重疊以最有利方式計算。<br>2. 本工具僅供學生試算參考，正式百分比仍以註冊組公告為準。</div>`;
+
+  $('list').innerHTML = html;
+
+  $('rankEstBox').addEventListener('change', e=>{
+    rankEst = e.target.checked;
+    e.target.closest('.est-toggle').classList.toggle('on', rankEst);
+    syncHeaderAndFooter();
+    updatePercent();
+    if(rankEst) $('targetInput').focus();
+  });
+
+  updatePercent();
+}
+
+function updatePercent(){
+  const pRaw = rankData.pnum.trim();
+  const rRaw = rankData.rank.trim();
+  const pnum = parseInt(pRaw, 10);
+  const rank = parseInt(rRaw, 10);
+
+  const pValid = pRaw !== '' && /^\d+$/.test(pRaw) && pnum >= 1;
+  const rValid = rRaw !== '' && /^\d+$/.test(rRaw) && rank >= 1 && (!pValid || rank <= pnum);
+
+  const pInput = document.querySelector('#list .row[data-rk="pnum"] .score');
+  const rInput = document.querySelector('#list .row[data-rk="rank"] .score');
+  const rRow = $('rankInputRow');
+
+  pInput.classList.toggle('bad', pRaw !== '' && !pValid);
+  rInput.classList.toggle('bad', !rankEst && rRaw !== '' && !rValid);
+
+  // 目標反推模式下，排名欄位變為唯讀提示或選填對照
+  rRow.classList.toggle('off', rankEst);
+  rInput.disabled = rankEst;
+  rInput.classList.toggle('est-target', rankEst);
+
+  const pShare = $('pnumShare');
+  const rShare = $('rankShare');
+  pShare.innerHTML = pValid ? `<span class="p">1% ≈ ${fmt(pnum/100, 1)}人</span>` : '';
+  rShare.innerHTML = '';
+
+  const avgEl = $('avg');
+  let meta = '';
+  let highlightPct = null;
+
+  if(!rankEst){
+    rInput.placeholder = '名次';
+    if(pValid && rValid){
+      const info = calcRankInfo(pnum, rank);
+      highlightPct = info.pct;
+      avgEl.textContent = info.pct + '%';
+      applyPctColor(avgEl, info.pct);
+      rShare.innerHTML = `<span class="s">前 ${fmt(info.exact, 2)}%</span>`;
+      meta = `第 <b>${rank}</b> 名 ／ 共 ${pnum} 人（實際 ${fmt(info.exact, 2)}%）<br>同為 <b>${info.pct}%</b> 名次區間：第 <b>${info.minR} ～ ${info.maxR}</b> 名`;
+    }else{
+      avgEl.textContent = '—';
+      applyPctColor(avgEl, null);
+      if(pRaw !== '' && !pValid) meta = `<span class="warn">總人數需為大於 0 的整數</span>`;
+      else if(rRaw !== '' && pValid && rank > pnum) meta = `<span class="warn">排名不可大於總人數（${pnum}）</span>`;
+      else if(rRaw !== '' && !rValid) meta = `<span class="warn">排名需為大於 0 的整數</span>`;
+      else meta = `請輸入「總人數」與「排名」<br>自動換算繁星百分比與同級名次區間`;
+    }
+  }else{
+    const tRaw = rankTarget.trim();
+    const tVal = parseInt(tRaw, 10);
+    const tValid = tRaw !== '' && /^\d+$/.test(tRaw) && tVal >= 1 && tVal <= 100;
+    $('targetInput').classList.toggle('bad', tRaw !== '' && !tValid);
+
+    if(pValid && tValid){
+      highlightPct = tVal;
+      const minR = tVal === 1 ? 1 : Math.floor(((tVal - 1) * pnum) / 100 + 1e-9) + 1;
+      const maxR = Math.min(pnum, Math.floor((tVal * pnum) / 100 + 1e-9));
+      rInput.placeholder = maxR >= minR ? `需前${maxR}名` : '無此區間';
+      if(maxR >= minR){
+        rShare.innerHTML = `<span class="s">第 ${minR}～${maxR} 名</span>`;
+        meta = `總人數 ${pnum} 人，目標前 <b>${tVal}%</b><br>需考進前 <span class="req-score ${pctColorClass(tVal)}">${maxR}</span> 名（區間：第 ${minR}～${maxR} 名）`;
+      }else{
+        meta = `總人數 ${pnum} 人下，無單獨對應 <b>${tVal}%</b> 的整數名次`;
+      }
+    }else{
+      rInput.placeholder = '自動反推';
+      if(!pValid) meta = `<span class="warn">請先在上方輸入總人數</span>`;
+      else if(tRaw === '') meta = `<span class="warn">請在左下角輸入目標百分比（1～100）</span>`;
+      else meta = `<span class="warn">目標百分比需為 1～100 的整數</span>`;
+    }
+  }
+
+  // 顯示常見繁星門檻速查表（當總人數有效時）
+  const tierArea = $('tierArea');
+  if(pValid){
+    const milestones = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50];
+    if(highlightPct && !milestones.includes(highlightPct) && highlightPct <= 100){
+      milestones.push(highlightPct);
+      milestones.sort((a,b)=>a-b);
+    }
+    const itemsHtml = milestones.map(m=>{
+      const maxR = Math.min(pnum, Math.floor((m * pnum) / 100 + 1e-9));
+      const minR = m === 1 ? 1 : Math.floor(((m - 1) * pnum) / 100 + 1e-9) + 1;
+      const rangeStr = maxR >= minR ? (minR === maxR ? `第${maxR}名` : `${minR}~${maxR}名`) : '—';
+      return `<div class="tier-item ${highlightPct===m?'hit':''}"><b>前 ${m}%</b><span>${rangeStr}</span></div>`;
+    }).join('');
+    tierArea.innerHTML = `<div class="tier-box">
+      <div class="tier-title"><span>各百分比門檻名次速查（共 ${pnum} 人）</span></div>
+      <div class="tier-grid">${itemsHtml}</div>
+    </div>`;
+  }else{
+    tierArea.innerHTML = '';
+  }
+
+  $('meta').innerHTML = meta;
+  save();
+}
+
+function renderAll(){
+  syncHeaderAndFooter();
+  if(pageMode === 'weighted') renderWeightedList();
+  else if(pageMode === 'subject') renderSubjectList();
+  else renderPercentList();
+}
+
 /* ===== 事件 ===== */
+$('pageSelect').addEventListener('change', e=>{
+  pageMode = e.target.value;
+  renderAll();
+});
+
 $('gradeSelect').addEventListener('change', e=>{
   curId = e.target.value;
-  renderList();
+  syncHeaderAndFooter();
+  renderWeightedList();
 });
 
 $('modeBox').addEventListener('change', e=>{
   examMode = !e.target.checked;
-  syncModeUI();
-  renderList();
+  syncHeaderAndFooter();
+  renderWeightedList();
+});
+
+$('natBox').addEventListener('change', e=>{
+  natMode = e.target.checked;
+  syncHeaderAndFooter();
+  renderSubjectList();
+});
+
+$('targetInput').addEventListener('input', e=>{
+  if(pageMode === 'weighted'){
+    targetMap[curId] = e.target.value;
+    updateWeighted();
+  }else if(pageMode === 'subject'){
+    subTarget = e.target.value;
+    updateSubject();
+  }else{
+    rankTarget = e.target.value;
+    updatePercent();
+  }
 });
 
 $('list').addEventListener('input', e=>{
   if(!e.target.classList.contains('score')) return;
-  const row = e.target.closest('.row'), n = row.dataset.n;
-  const before = sig();
-  st(n).v = e.target.value;
-  if(sig()!==before){
-    renderList();
-    const again = document.querySelector(`#list .row[data-n="${CSS.escape(n)}"] .score`);
-    if(again){ again.focus(); const L = again.value.length; try{again.setSelectionRange(L,L);}catch(_){} }
-  }else update();
+  const row = e.target.closest('.row');
+  if(pageMode === 'weighted'){
+    const n = row.dataset.n;
+    const before = sig();
+    st(n).v = e.target.value;
+    if(sig()!==before){
+      renderWeightedList();
+      const again = document.querySelector(`#list .row[data-n="${CSS.escape(n)}"] .score`);
+      if(again){ again.focus(); const L = again.value.length; try{again.setSelectionRange(L,L);}catch(_){} }
+    }else updateWeighted();
+  }else if(pageMode === 'subject'){
+    const id = row.dataset.sub;
+    subScores[id] = e.target.value;
+    updateSubject();
+  }else{
+    const rk = row.dataset.rk;
+    rankData[rk] = e.target.value;
+    updatePercent();
+  }
 });
 
 $('list').addEventListener('change', e=>{
-  if(e.target.type!=='checkbox') return;
+  if(pageMode !== 'weighted') return;
+  if(e.target.type!=='checkbox' || e.target.id==='estBox') return;
   const row = e.target.closest('.row'), n = row.dataset.n;
   st(n).on = e.target.checked;
   row.classList.toggle('off', !e.target.checked);
   row.querySelector('.score').disabled = !e.target.checked;
-  update();
+  updateWeighted();
 });
 
 $('clear').addEventListener('click', ()=>{
-  if(!confirm('確定要清除「' + grade().name + '」所有分數與勾選嗎？')) return;
-  state[curId] = {}; renderList();
+  if(pageMode === 'weighted'){
+    if(!confirm('確定要清除「' + grade().name + '」所有分數與勾選嗎？')) return;
+    state[curId] = {};
+    delete targetMap[curId];
+    $('targetInput').value = '';
+    renderWeightedList();
+  }else if(pageMode === 'subject'){
+    if(!confirm('確定要清除「科目成績計算」的所有分數嗎？')) return;
+    subScores = { e1:'', e2:'', e3:'', daily:'' };
+    subTarget = '';
+    $('targetInput').value = '';
+    renderSubjectList();
+  }else{
+    if(!confirm('確定要清除「%數計算」的輸入資料嗎？')) return;
+    rankData = { pnum:'', rank:'' };
+    rankTarget = '';
+    $('targetInput').value = '';
+    renderPercentList();
+  }
 });
 
 /* ===== 啟動 ===== */
-syncModeUI();
 renderSelect();
-renderList();
+renderAll();
 </script>
 </body>
 </html>
