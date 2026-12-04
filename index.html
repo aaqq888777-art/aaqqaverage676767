@@ -13,38 +13,49 @@
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:16px;line-height:1.45}
-  .wrap{max-width:760px;margin:0 auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+  .wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
 
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  h1{font-size:20px;margin:0}
-  .mode{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);cursor:pointer;user-select:none;
-    white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;min-height:44px}
+  /* 頂部列：標題、精簡下拉選單、模式開關整合在一起 */
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .head-left{display:flex;align-items:center;gap:10px}
+  h1{font-size:19px;margin:0;white-space:nowrap}
+
+  /* 精巧下拉選單 */
+  .grade-select{
+    appearance:none;-webkit-appearance:none;
+    height:36px;padding:0 30px 0 12px;
+    font:inherit;font-size:14px;font-weight:600;color:var(--brand);
+    background-color:var(--card);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;background-size:14px;
+    border:1px solid #cbd5df;border-radius:10px;cursor:pointer;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .grade-select:hover{border-color:var(--brand)}
+  .grade-select:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+
+  .mode{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none;
+    white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;height:36px}
   .mode b{color:var(--ink);font-weight:600}
-  .switch{position:relative;width:48px;height:28px;background:#c5ced8;border-radius:14px;transition:.2s;flex:none}
-  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .switch{position:relative;width:42px;height:24px;background:#c5ced8;border-radius:12px;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
   #modeBox{position:absolute;opacity:0;pointer-events:none}
   #modeBox:checked + .switch{background:var(--brand)}
-  #modeBox:checked + .switch::after{left:23px}
+  #modeBox:checked + .switch::after{left:20px}
   #modeBox:focus-visible + .switch{outline:2px solid var(--brand);outline-offset:2px}
 
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;
-    font:inherit;font-size:15px;cursor:pointer;min-height:44px;touch-action:manipulation}
-  .tab:hover{border-color:var(--brand)}
-  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
-
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .grp{padding:9px 14px;font-size:13px;letter-spacing:.05em;color:var(--muted);background:#f0f3f7;border-bottom:1px solid var(--line)}
+  .grp{padding:8px 14px;font-size:13px;letter-spacing:.05em;color:var(--muted);background:#f0f3f7;border-bottom:1px solid var(--line)}
   .row{display:grid;grid-template-columns:auto 1fr 104px 118px;align-items:center;gap:12px;
-    padding:12px 14px;border-bottom:1px solid var(--line)}
+    padding:11px 14px;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:0}
   .row.off{opacity:.45}
-  .chk{width:26px;height:26px;accent-color:var(--brand);cursor:pointer;margin:0}
+  .chk{width:24px;height:24px;accent-color:var(--brand);cursor:pointer;margin:0}
   .name{font-weight:500;font-size:16px;word-break:break-word}
   .cr{display:inline-block;margin-left:6px;font-size:12px;color:var(--brand);background:var(--brand-soft);
     border-radius:6px;padding:1px 7px;font-weight:400;white-space:nowrap}
-  .score{width:100%;height:46px;padding:0 10px;border:1px solid #cbd5df;border-radius:10px;
-    font:inherit;font-size:18px;text-align:right;background:#fff;-moz-appearance:textfield;appearance:textfield}
+  .score{width:100%;height:42px;padding:0 10px;border:1px solid #cbd5df;border-radius:10px;
+    font:inherit;font-size:17px;text-align:right;background:#fff;-moz-appearance:textfield;appearance:textfield}
   .score::-webkit-outer-spin-button,.score::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .score:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
   .score.bad{border-color:var(--bad);background:#fff4f4}
@@ -61,16 +72,15 @@
   .meta{font-size:13px;color:var(--muted);line-height:1.7;text-align:right}
   .meta .warn{color:var(--warn)}
   .actions{margin-top:10px;text-align:right}
-  .ghost{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 16px;min-height:44px;border-radius:10px;
-    font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+  .ghost{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 14px;min-height:38px;border-radius:10px;
+    font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
   .ghost:hover{color:var(--bad);border-color:var(--bad)}
 
   /* ===== 手機版 ===== */
   @media (max-width:600px){
     .wrap{padding:10px 10px calc(16px + env(safe-area-inset-bottom))}
-    h1{font-size:19px}
-    .tab{flex:1 1 calc(50% - 8px);text-align:center;padding:10px 8px}
-    .row{grid-template-columns:30px 1fr 112px;gap:6px 10px;padding:12px 12px}
+    h1{font-size:18px}
+    .row{grid-template-columns:28px 1fr 104px;gap:6px 10px;padding:10px 12px}
     .row .share{grid-column:2 / 4;display:flex;justify-content:space-between;align-items:baseline;text-align:left}
     .row .share .p{font-size:14px}
     .row .share .s{font-size:14px;color:var(--brand);font-weight:600}
@@ -80,27 +90,34 @@
     .avg small{margin-bottom:3px}
     .meta{text-align:right;font-size:12px;line-height:1.5}
   }
+  @media (max-width:440px){
+    header{gap:6px}
+    .head-left{width:100%;justify-content:space-between}
+    .mode{margin-left:auto}
+  }
   @media (max-width:360px){
     .mode span:first-child{font-size:13px}
-    .row{grid-template-columns:30px 1fr 96px}
+    .row{grid-template-columns:28px 1fr 92px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>加權分數計算</h1>
+    <div class="head-left">
+      <h1>加權分數計算</h1>
+      <select id="gradeSelect" class="grade-select" aria-label="選擇年級與類組"></select>
+    </div>
     <label class="mode" title="段考模式只顯示段考會考的科目">
-      <span>切換<b id="modeText">一般模式</b></span>
+      <span><b id="modeText">一般模式</b></span>
       <input type="checkbox" id="modeBox">
       <span class="switch"></span>
     </label>
   </header>
 
-  <div class="tabs" id="tabs"></div>
   <div class="card" id="list"></div>
 
-  <div class="actions" style="margin:10px 0 0"><button class="ghost" id="clear">清除本頁分數</button></div>
+  <div class="actions"><button class="ghost" id="clear">清除本頁分數</button></div>
 
   <div class="sum">
     <div class="avg"><small>加權平均</small><span id="avg">—</span></div>
@@ -143,13 +160,12 @@ const GRADES = [
 ];
 
 /* ===== 狀態 ===== */
-let state = {};            // state[gradeId][科目名] = {on:true, v:''}
+let state = {};
 let curId = GRADES[0].id;
 let examMode = false;
 const KEY = 'weighted_score_v1';
 
-/* ===== Cookie 儲存（備用：localStorage）=====
-   格式：年級序號,模式#各年級科目…（科目以 | 分隔、年級以 ~ 分隔；x 開頭 = 取消打勾） */
+/* ===== Cookie 儲存（備用：localStorage）===== */
 function getCookie(){
   try{
     const m = document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
@@ -159,7 +175,7 @@ function getCookie(){
 function setCookie(v){
   try{
     const attr = location.protocol==='https:' ? '; SameSite=None; Secure' : '; SameSite=Lax';
-    document.cookie = KEY+'='+encodeURIComponent(v)+'; max-age=31536000; path=/'+attr;   // 保存一年
+    document.cookie = KEY+'='+encodeURIComponent(v)+'; max-age=31536000; path=/'+attr;
   }catch(e){}
 }
 function encode(){
@@ -228,9 +244,10 @@ const sig = ()=>visible().map(s=>s.n).join('|');
 const $ = id=>document.getElementById(id);
 const fmt = (x,d)=>Number(x).toFixed(d);
 
-function renderTabs(){
-  $('tabs').innerHTML = GRADES.map(g=>
-    `<button class="tab ${g.id===curId?'on':''}" data-id="${g.id}">${g.name}</button>`).join('');
+function renderSelect(){
+  const sel = $('gradeSelect');
+  sel.innerHTML = GRADES.map(g=>
+    `<option value="${g.id}" ${g.id===curId?'selected':''}>${g.name}</option>`).join('');
 }
 
 function renderList(){
@@ -256,13 +273,12 @@ function renderList(){
   update();
 }
 
-/* 只更新數字，不重建畫面（避免輸入時失去游標） */
+/* 只更新數字，不重建畫面 */
 function update(){
   const g = grade(), vis = visible();
   const pair = (!examMode && g.pair) ? g.pair : null;
   const inPair = n => pair && pair.includes(n);
 
-  // 分母：打勾且顯示中的科目學分（對開科目只算一次）
   let total = 0, pairCounted = false, slots = 0, unfilled = 0;
   vis.forEach(s=>{
     if(!st(s.n).on) return;
@@ -276,12 +292,11 @@ function update(){
 
   let sumW = 0, sumC = 0, bad = 0;
   const rowsEl = Array.from(document.querySelectorAll('#list .row'));
-  // 先算出全部已填科目的「分數 × 學分」總和
   rowsEl.forEach(row=>{
     const n = row.dataset.n, s = g.subjects.find(x=>x.n===n), o = st(n);
     if(o.on && validScore(o.v)){ sumW += parseFloat(o.v)*s.c; sumC += s.c; }
   });
-  // 每科：算出來的分數 = 分數×學分÷總學分；% = 這個分數占加權平均的比例
+
   rowsEl.forEach(row=>{
     const n = row.dataset.n, s = g.subjects.find(x=>x.n===n), o = st(n);
     const input = row.querySelector('.score');
@@ -307,9 +322,9 @@ function update(){
 }
 
 /* ===== 事件 ===== */
-$('tabs').addEventListener('click', e=>{
-  const b = e.target.closest('.tab'); if(!b) return;
-  curId = b.dataset.id; renderTabs(); renderList();
+$('gradeSelect').addEventListener('change', e=>{
+  curId = e.target.value;
+  renderList();
 });
 
 $('modeBox').addEventListener('change', e=>{
@@ -323,7 +338,7 @@ $('list').addEventListener('input', e=>{
   const row = e.target.closest('.row'), n = row.dataset.n;
   const before = sig();
   st(n).v = e.target.value;
-  if(sig()!==before){            // 地理 / 生活科技 有一科隱藏或恢復時，重畫並保持游標
+  if(sig()!==before){
     renderList();
     const again = document.querySelector(`#list .row[data-n="${CSS.escape(n)}"] .score`);
     if(again){ again.focus(); const L = again.value.length; try{again.setSelectionRange(L,L);}catch(_){} }
@@ -347,7 +362,7 @@ $('clear').addEventListener('click', ()=>{
 /* ===== 啟動 ===== */
 $('modeBox').checked = examMode;
 $('modeText').textContent = examMode ? '段考模式' : '一般模式';
-renderTabs(); renderList();
+renderSelect(); renderList();
 </script>
 </body>
 </html>
