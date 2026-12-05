@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>加權分數計算</title>
+<title>國苑加權計算機</title>
+<meta name="application-name" content="國苑加權計算機">
+<meta name="apple-mobile-web-app-title" content="國苑加權計算機">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%20%20%3Cdefs%3E%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%232563eb%27/%3E%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231d4ed8%27/%3E%20%20%20%20%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23g%29%27/%3E%20%20%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2742%27%20height%3D%2715%27%20rx%3D%275%27%20fill%3D%27%23eff6ff%27/%3E%20%20%3Ctext%20x%3D%2747%27%20y%3D%2722.5%27%20text-anchor%3D%27end%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-weight%3D%27800%27%20font-size%3D%2711%27%20fill%3D%27%231d4ed8%27%3E100%25%3C/text%3E%20%20%3Ccircle%20cx%3D%2718%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2732%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2746%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%23fbbf24%27/%3E%20%20%3Ccircle%20cx%3D%2718%27%20cy%3D%2748%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2732%27%20cy%3D%2748%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Crect%20x%3D%2742.5%27%20y%3D%2744.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%272%27%20fill%3D%27%2334d399%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%20%20%3Cdefs%3E%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%232563eb%27/%3E%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231d4ed8%27/%3E%20%20%20%20%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23g%29%27/%3E%20%20%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2742%27%20height%3D%2715%27%20rx%3D%275%27%20fill%3D%27%23eff6ff%27/%3E%20%20%3Ctext%20x%3D%2747%27%20y%3D%2722.5%27%20text-anchor%3D%27end%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-weight%3D%27800%27%20font-size%3D%2711%27%20fill%3D%27%231d4ed8%27%3E100%25%3C/text%3E%20%20%3Ccircle%20cx%3D%2718%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2732%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2746%27%20cy%3D%2736%27%20r%3D%273.5%27%20fill%3D%27%23fbbf24%27/%3E%20%20%3Ccircle%20cx%3D%2718%27%20cy%3D%2748%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Ccircle%20cx%3D%2732%27%20cy%3D%2748%27%20r%3D%273.5%27%20fill%3D%27%2393c5fd%27/%3E%20%20%3Crect%20x%3D%2742.5%27%20y%3D%2744.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%272%27%20fill%3D%27%2334d399%27/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f5f7fa; --card:#fff; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ee;
@@ -171,6 +175,25 @@
   .btn-primary{border:0;background:var(--brand);color:#fff;padding:0 14px;height:34px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .btn-primary:hover{background:#1d4ed8}
 
+  .ghost.help{color:var(--brand);border-color:#bfdbfe;background:#eff6ff;font-weight:600}
+  .ghost.help:hover{color:#1d4ed8;border-color:var(--brand);background:#dbeafe}
+  .act-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+  /* 3步驟新手引導彈窗 */
+  .guide-card{max-width:410px}
+  .guide-steps{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .guide-dot{height:5px;flex:1;border-radius:99px;background:#e2e8f0;transition:.2s}
+  .guide-dot.on{background:var(--brand)}
+  .guide-img-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;min-height:84px}
+  .guide-img-box img{max-width:100%;max-height:130px;border-radius:6px;box-shadow:0 2px 8px rgba(15,23,42,.12)}
+  .guide-step-title{font-size:15px;font-weight:700;color:var(--brand);margin-bottom:6px}
+  .guide-desc{font-size:13.5px;color:#334155;line-height:1.6}
+  .guide-desc ul{margin:4px 0 0;padding-left:18px}
+  .guide-desc li{margin-bottom:3px}
+  .guide-sub{margin-top:6px;padding:7px 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12.5px;color:#92400e}
+  .guide-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .guide-foot-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+
   /* ===== 手機版 ===== */
   @media (max-width:600px){
     .wrap{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
@@ -233,7 +256,10 @@
   <div class="card" id="list"></div>
 
   <div class="actions">
-    <button class="ghost fav" id="favBtn" title="將此工具加入書籤或主畫面">⭐ 收藏網頁</button>
+    <div class="act-left">
+      <button class="ghost fav" id="favBtn" title="將此工具加入書籤或主畫面">⭐ 收藏網頁</button>
+      <button class="ghost help" id="helpBtn" title="查看使用說明">📖 說明</button>
+    </div>
     <button class="ghost" id="clear">清除本頁分數</button>
   </div>
 
@@ -244,6 +270,29 @@
       <input class="target-input" id="targetInput" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="輸入目標">
     </div>
     <div class="meta" id="meta"></div>
+  </div>
+</div>
+
+<!-- 3步驟使用說明彈窗 -->
+<div class="modal-mask" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+  <div class="modal-card guide-card">
+    <div class="modal-head">
+      <div class="modal-title" id="guideModalTitle">📘 國苑加權計算機 — 使用說明</div>
+      <button class="modal-close" id="guideClose" aria-label="關閉">&times;</button>
+    </div>
+    <div class="guide-steps">
+      <div class="guide-dot on" id="gDot0"></div>
+      <div class="guide-dot" id="gDot1"></div>
+      <div class="guide-dot" id="gDot2"></div>
+    </div>
+    <div id="guideBody"></div>
+    <div class="guide-foot">
+      <button class="ghost" id="guidePrevBtn" style="display:none">上一步</button>
+      <div class="guide-foot-right">
+        <button class="ghost" id="guideNeverBtn">了解，不再顯示</button>
+        <button class="btn-primary" id="guideNextBtn">下一步</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -320,12 +369,13 @@ let subScores = { e1:'', e2:'', e3:'', daily:'' };
 let subTarget = '';
 
 // %數計算狀態（繁星推薦排名百分比）
-let rankData = { pnum:'', rank:'' };
+let rankData = { pnum:'305', rank:'' };
 let rankEst = false;
 let rankTarget = '';
 
 // 收藏狀態
 let isFav = false;
+let guideDismissed = false;
 
 const KEY = 'weighted_score_v7';
 
@@ -343,7 +393,7 @@ function setCookie(v){
   }catch(e){}
 }
 function save(){
-  const payload = { pageMode, state, targetMap, curId, examMode, estMode, natMode, subEst, subScores, subTarget, rankData, rankEst, rankTarget, isFav };
+  const payload = { pageMode, state, targetMap, curId, examMode, estMode, natMode, subEst, subScores, subTarget, rankData, rankEst, rankTarget, isFav, guideDismissed };
   const str = JSON.stringify(payload);
   try{ localStorage.setItem(KEY, str); }catch(e){}
   if(str.length < 3800) setCookie(str);
@@ -366,10 +416,14 @@ function load(){
     if(typeof saved.subEst === 'boolean') subEst = saved.subEst;
     if(saved.subScores) subScores = Object.assign({e1:'',e2:'',e3:'',daily:''}, saved.subScores);
     if(typeof saved.subTarget === 'string') subTarget = saved.subTarget;
-    if(saved.rankData) rankData = Object.assign({pnum:'',rank:''}, saved.rankData);
+    if(saved.rankData){
+      rankData = Object.assign({pnum:'305',rank:''}, saved.rankData);
+      if(rankData.pnum === '') rankData.pnum = '305';
+    }
     if(typeof saved.rankEst === 'boolean') rankEst = saved.rankEst;
     if(typeof saved.rankTarget === 'string') rankTarget = saved.rankTarget;
     if(typeof saved.isFav === 'boolean') isFav = saved.isFav;
+    if(typeof saved.guideDismissed === 'boolean') guideDismissed = saved.guideDismissed;
   }
 }
 load();
@@ -1043,7 +1097,7 @@ $('clear').addEventListener('click', ()=>{
     renderSubjectList();
   }else{
     if(!confirm('確定要清除「%數計算」的輸入資料嗎？')) return;
-    rankData = { pnum:'', rank:'' };
+    rankData = { pnum:'305', rank:'' };
     rankTarget = '';
     $('targetInput').value = '';
     renderPercentList();
@@ -1071,13 +1125,97 @@ $('favCopyBtn').addEventListener('click', async ()=>{
     setTimeout(()=>{ btn.textContent = orig; }, 1800);
   }catch(e){}
 });
+/* ===== 3步驟新手引導與說明視窗 ===== */
+const GUIDE_STEPS = [
+  {
+    img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB2CAYAAAADbleiAAAgAElEQVR4Xu2dC1iVVb7/PyWyvczGAyI5EBGBiSMZiVjiaAMxAzN4xPJCKljgJeVo0EjiCTVF6QTRBOqgeaMUU1FLPDLiDME/TCrJMsQREjIkObZFGPZOcCPmeda77xcUOzJj/PfneXjY73rv73et31rrfddv/e650tZ+Axs9lntuJfD5Sz9y7O/XqGn4kVb1TTe1cYe55x4YNOBeRjzYi/G+dvS2u0e/rqt0KnD9pRtk5bdRdPKaPs3Gvw5Z73tIiJAx/TeyLl/EjRs3rAtc/nUHCW+3ckV9g2HuN5j4uD1P+MgY0P9e/TY2/jnU/s81ir+6yoFPf6RNfQ8TH+9NSnS/W578h9arXGpWWgosSu6zr6skcRf8oRcvPeOoX2fjX0dDYzuLtyg5UQPPPmnP0ql9O72Ylh/aaGpR8cAvB1oKnLilVTLL83/fiz9Otol7N/HjjRs8nXKZM/Xw57j+jP2VncXltbd3cP77ywxxd6FvH3tTgUWDauIqlWSW818dpEu2cRdReuoKc7LaGDXEji3x/S2u7OLlFn7RT4aLo1xaNhF410dq0vZeJWlKb2aHDdAl27jLiFjVKJXi4v9ywElu2rI+W/89j3i5ce+9mnQTgVfvamP/sXY+WPYLhj/YR5ds4y5j6bZG3i9DKsGiJOtQt3egaG5hqMdgfZqJwP/5TiuHP78m5Yz7B9nrkm3cZby2u4l3in4k64X+PPmIQeA2dTvNyla83Q3V6z9B4HaUjUqQO+Og68K1qlCoZbg4gLJZjcxRjqyXdt3/EbWqEXUvZxyMexLXgZsd/1brzVCrQWbeHVW3o7azv2P3cTO6T+CSZTz4H9UkHtrLwof0qbfgGPG/ioc/f07W4yoUrWrqcxcw+WgER9+CmLB8wnZsYJYH9OlnLEw7J/bm8d3gsQT1yifk1WJtegAp+csJM+kKtlNT9jE1KjiRu4T8wUtICXEG1xGEPeJMyaujiFGmU/1WMKa6NLJnzkRSPTdSkTxCnyooS5tIQlEwmX9LIFCfCnyzjZAJ2cgSdpLzzEApqU8/B+o3TSF8k5zEPVlM+6Vm0z7GmfoO0s0CnyO5cCdzH9CmNR5j/bpi6rWLAveQBSwc56xdMgiceG4m4zKqNcnDErQCZ1KjScE78SBFsa6ahYt5TA5O50RoOtXzVKzYXQHKKg4cqcZ3RSH7n9UdX9DA5skT2e4Ygft3+ZxwCCaIcgofWsO3r7uyftJUDj99kILntMc2QlmwhBHL7Mn5dA1BRmKULB1FzMEwcv6+hiBdouoY8eHx5KvkuDjLaGlUM8BZjve4ESh2F1Lj6IqLvQrFP8DFWU7EqoMkm+SOO0M3CKxi+wszWV/ZiKK5Hdl9rgyQjhtM5lZnVhiJJNAJpTi6jTeLyinbWw6BEQSOCyBisD31Xx+j8KInic/K2bS5Avegsfj2c2Nk6FBctMc4kRrG5J0wa0chKf7aRK2QqV8Hk1WWToSmJ6AVA3B0xaG1AaW9My40olBBxBtrUL68jBpxfjfN9iIDRpyNN2Q2PUP1mddS4HZKlv6GmAJPkvN3EnF8AaPXuZJzKAplxhKWnI2gYNc02BpDyLs+5BQvN8kwd5J/jsCtDShUYeQU+pAalslwYYKDNKX1tFbg+t3xTH67AsX3KunhuwxzxqGsEZepbtTvVTIr0ZPUt88RFgglRzzZqHuYJ9IZEZ2HMmQNFWvDcNDdmeBUNuMit1HvG8v+rXH4y0W9W8G66Fg++XU6I7/SmOiF5LKiI46KsI8Z8VIFgVMD4LN8ygggMXk1c92qOXD8AuoO/ZGhvxuBoWPx7mdNYJHPyyn8ewOHY1aTL3fGxcHSyl1tbECpNtvPCp8ePyH9f2K0PvdKdJZuTDcIrMXIRIcVCXPreVOBBeqCJQx9uRjvhL0UhR0jJCzvpgIHfr2NZyZnc1o2lpS85YSZqKuhZusCZrx7Du4bS/Jba5jrp6ZkwwYKL0L9ZxoTPWmYHHwjCCyLJf5IAGmly1G+MJE94bpr01qDM/rD4p24hKBdueTrhbLHwc0Z0WE0mFvNPRb6as9hhjh/2flbC/zscy/wafkJdr/ztl7MzD9vkv4S/mOe9NcZ3SawRiwVaaUbCDzYNYH15pOhJB7YyLSzaYx+tZ2096Lgg63U+C1nrnR/MgY4y6h592WmZzTi/nA1p40evjmyhzyR1XmyWjLV2od+nyuyfxiZaOTIVCrUQOTbWRAXz9W14jrFEQwNMx0OQ6DkhcwuCfzFzHQ2PqO1+UaUZc4k9eitBRYYiyz+d0VcQbcJXL9NK+rf1+Ct+30zgVuLmf/4Egqvg79/AFf9x+L9fib5zXJcBoPigkrqPmlMnScL38lilhuoW9vhupIWNZoW96ZGItfuZbEfUJfHjOhtkHiQgpnOyGRiX3HeZdSEBjPgjFEjqz2YuWM8GdCayfZvRsAJGYtLNxAptc8a2P7CfNZ/o7s7GD57IznPGmdMa0LdmRKsQyeyoCviCrpNYOmmq+IoOhCLOnMi4ZtG3FTg02Kbr9wI/KycQWsP4r9zIis+A/yj2BgFm1/Khdh05j6CvktjjuZBB5P1eToRomt0PpeQsExJYH01oGqg/jsVLcezmZzWTuKOWNzPNCDzDSBwmCuyIk01IbXc90fhLu3VqDfrOoxb/7cSWJTyzrG2X+eIkivoiriCbhK4mozfzmS9fxbfvj5W8wDOGro6lgI7k//SbzgctgLZS8ukblJy62omp+RT7xhA5OMYWtfC0vlOI23qUP3ZJC7mM+O3qykbtZzjORGaFvaJdIZG5xH4Rhk54ZprNFQDlkSI6xqWR3hwOspFezm6wFO7RlsHfycsCLRcbMT9JfOqxUwo8YKmVRh8nWWBhdo+vN6yzNvGe1GaY/y8+sGfpTM0Jo+gt8rYGAr5LwYSf8EgsFoSqkESTaYrXSfKOeHXzvZHtC86grQP9RvRj9SaaNG6FiUzZDnHkwKkByOhqiBjdizrK51Nu0pFy3jwxUKNcEZFRNOtsifileVMUmUSs+tR9pcswZ9zbJ4+ldRKwDmMnII1BEmWVXMtmkYXRr87F1hTRZl3rTrH/BrvFHe+BP/YzOZnf0tqXRgpya6cPlFN2fvHqA/P4tu4c5LJtNYP1qAp1SYC94ogZSLseS0fpi4hcohoNTngPy6M4Y4NlOzMJnVdITVqGJ64l4JYN+o/+5jT/4CagtVkFLmS/LedzDVq46gbqzmwbhlJe89JyzLfaaQsGsoXb6axp86H5C1RVL60hPxeYaS9u4LIBxpvvwRL1cE5yt7JJH7DMZiYxcevj9V046xUHd1FNwispvCVCLb75/Ke/0HpVV39Q8GkrE0n0k5zYxoTXU7qb1dTY9RYsSqwVIItGyialqqK/BeDiP9sKJGpWaSJV45mpcdlahZFq7QPlnbKUicyY6cSh4cfJfK5BOaG2PNF9lb2fPU5Ja1h5OQkECTGLnyTz4zZeQRt3cnchzTXsvkh7WtNqRX9awIfMjb7ZgJf11qDs66ELVpD+nMjcOilXfezFli6udt7IW/A9GODurmRFjsHXOTmdbwR1l7cq1UoVGrr9ZrYXmZv9p65k/Qu3of4aNGiFl03uen+1o4puN6OslkJJu/Tu4efXIJfzW0l/9NrFKz6BUPcbN+D71Ze3X6ZXaU32LiwP0/4GAS+2n6NxmYVD3vcp08zEXjbX9tZe7CN1GgZU5+0NKE27g6m/9clTtTeQ8EqB9wGGkZ0/PjjDc5duMQjQwyNExOBK+s6iHrjCmN8bvBuoqGY27h7+PqCmgmvqvB268W+//yFxYVduNTMwAH9cXLQjNcyEVjw3Js/8NW566yJtmfak1ZeBNv4lzLnrUuUnr6H12P6Eebf2+JarrSpudSsYuiD99Hr3nstBRaD3ueuvULvXjd4PaYP//6EzVTfLSRtvcwHn9zgdyN7kx7beUvu8j9UqK918KCrs6XAgvePtZOyq036/e+j4dnf9CPg4c4PaKP7aFX/yH9/8gO5JWqqL9xDwMO9eO25/gwacHM/pcstP9CiarUusOCjU9f40wdXqVP8KC33tb9Bn5v0bGx0D80/GIScGWRP3B/60L/vzcXVcVV9rXOBdfz3Z9coPdXO1zbvwn8JwrtwpJcdk8b0xtu1Cx14M24psI2fNyYCr3p12c/7bmyY8Pzzz9sE7snExsbaBO7J2ATu4dgE7uHYBO7h2ATu4dgE7uHcpsABhEY60bTnCOX6tK4STPRLblx4awc6H0GTtKeiWex6gTd3GNaa4zTQiabLTTBkPJNGuqGbgqSpdhdHPtcuWMWPKfMfoWmj8bkFAUyJ9Ubx4S5K6/SJBu4fw/Sg+/hyxwGq9Ik6vBj/9CNQeYDSs/pEA6OmMM+vjeNbCjipTxQEMCUuAMqy2We6olu4TYGnsDjNg7qkN9mnT+sqhn2/fHISowcLeRzxGtmXKnG8qYtJG9rGybPN0taWogUQs2wKLud2kPZtAElh3prxWHZ2UHeE5I1WMobINCPEQFs75C4OdCiakD6fNH6pyUhDokmKdaLyP7Mo0O1jwnjmrQzH8UwOaXvMJRbrguHDlWw6qk/U4sP0JTH4yVUomjQfbCQav+RA62PEjnai7VITbWLokBZFxZvs+FC/eMe4PYHHzWPlBDmVZgKPeT6JCV5m340V5SSvO6Bf/D8L/FQcqb9zombvGnIs0uVUvZPGDnM3l6mLWTmoigOfQuBEX1QHj3BqcCCTfqVgZcY+mBBPmm8Tm17fQa1+J1OcJswjWl7FgV2lmBbyzgR2wi8yhqkj7KirOA+uQ3GljuqGq9DRB9eR3tidq+R8myNev3Kh7Ww1DW1W7vcO0TWBx8ZoSsy9dlKB6Wg3uOMpvkjmy0ErCXdR6MXp4+6LD1+SJB6ibl9RjuztpH2VtWWcbHPACTv69LdDVVuJwsUXr/4dXG3rgJYadhUaVwI+RC+NwaetlDezCmjSpwu06zrK2ZGxz2BKn44ndZQrdvd20NFhODfiHu7toKn6ECf7TSDYWYlCZbiftvMfkr3/QeJXB+jdWA0oqSlMI+eY+G1dYI+J8cwb60jdh/s43mhHb6+nCPdUUFpUQ9+R43msbzVHjn2LmDvwvtETGNNRysotpfr97zRdE1hX5/V3xXdoXy58UUszfXD19YGKJModVxLuUKkRVNz6PKNl3b6OD+Dn2Zu6L2ppuGiHV5CcqoNl8MQkAjoqaXD1xe74AcowKmFafGYmEfOrDspz32SfeSkVDIsm6Xlf+tYWsHZTqSED3LQENxG3+in6nquk4Yq4F284V0lt7XEOfNRZeTbGusAiw40ZC5+4hpM2Uk6TQoWxd6oxdnIXnFrL9c+tO+iawDpMTLSmfpKfvoXAWqQ0L6j9y1o2fRTM4tUeNFU2gLsvHsovaXB9DPn5ShpwxdepjmTtvj5TFxM9yommz3fw5l7zetCAbru26g/Ztq2YBpF4kzo4p+URksa60nA0iaxDocStDqDtgzXkfKE9oLAAI03LsLL2Qz5puQ836Zu4IVM0XNGsNzGzosr52Qn85DxWBkHxyk2U3pbA45m3LBwvMfKno4HSP5XREfIYfsNcuFpby4UfoLcYO9au3Vxroj1+F0fMU2601TXR18NF32q2ThsN1c04DnVB9ekm3vygjkmLUvFzbKPjRzv69u/NtSttdGCHnUxF2xUXet+rwk7xISs/8iZplpyTy7M5oj+eNcYQs3QC3tq5x4TZF/a/QzMeQqqusj7Q/JYEHt5G6cEyLmiTzHF7YhLj+5kWhDvN7ZVgqSHUxK41OZy8HYGfimOlb2/aXO1orpXjSjG7W8YQM1RF8aEyGD2J4L6V7PpI5/xyFcUXVVIp9PHzQ1GvwtVDjjT6V5jYJ+XU7jnCKe3W8AihkV40H1rJvnOu8F2DZKanJKbh9T+7OHLGzWCipW09uFp7garq3owZ08buWhdiPOpIy9hnMO9WS/Ah0t75RLvUmYnWIp7VKBeT9ooFdnbYXb6LTPSYOSuZJK8k6S0hnEbgvp8n8aXrzQT2YkpiLG5fV2I31pW6LQXUPDCeSb/zoneLAqkX0dcJl75tRl0KBV+a9JcNOEUmkTSsmQLJimgZO4+VEx2pTk9j12VdIgRHL+YxZ21dR5NRY0p3fGGa/eircsLuwibSdnal7tXRBYFHQFVlA1f1iaaYNEa7idsowU5MSUzC9x8HWLlF5GLDDVYN61xgpyfn8WKIHaXLFTwmukkba3GbI1qodnDFusCd9wk11xBwrZSkLKOeq7Xu26hQpns5aetKH+wunOR8s+iWOdEkNfQ0janQuFSCPZSc3JLGLuMXFlId6iS1wCXs7Lh2roCVm3TZSmSOMXT8tROBdecf6IXfL9tMhTZOs+gx3FluQ+Bw4v8rkGslyWT/VSyLfq0vqkO3EPh3cUQPKiZrp6++H1zp58djIdN5QDKfohUcynS3BnYVaYzuVcVJqr6TfpoiCemB4q/JZBtnANGfHQulxi8stA/Y0dMPt44qKuuvgvwBfD06qKlsoFkSuJnQuMUE/1JBaWYWBUalXxLYo87knoIpNhLYcP8mAg/0wldXnQjEvQ1RmdbFFmkdqOoqqTU+/x2iywI7TYwnKeAaR5Zna0znwOkkLfFCsWcNtaNWEv5vtXqBrDceTN+CifoxwFHbQNH2TXWlxaSxouP+YObFhuLRatbf7cxsC0ZHk/S0L30VtVSerMNpXDCOtTmk7dTsLbW8/UDR4oLjPyy7WD9J4JFTiHvSQ98g7OvkgvyacfWgtVjya0ZdqDbqPspmn64FfwfpmsADxzNvUTgu5/eR/VEbD4gJsryeYvrIDqnUqESJ9extYs4sGw+WAmsaQJYlWGAoxU74TZhC6BgvnNpqKdiwiVKTnO7EpPgkxtxbrm0bmCHeJ08NxU+8OfuxjYaTxRwqqsEjIpanvK5R9d+b2dESzOKox+hba9TFkurQvvpqQ9TjfS8am+hOBNYx0IvQiOmMHwI1f1lDjvE24tjDVZYZshvoksC+UxczfZiKI3/eRKnvPFb+wUvKoaqzBWRvKcXXrNUsvbqUV3f6qlIn8GP22jrYCpp62IPwRfMYf7/oY5ZxZH8BJ7XiBsQuY8pQncdFBw1H3yTrkOEdl8dTMTw7zhuH3tdoqquk/MNiKuUBhAf54TXAid7ttZR9sIkC7YsTpyeimfvvPnR8ruliSSJ4KkwyXUfLeSprdefoXGCPsDhinvSg95U6yg/t5sBJw3VJ3G0Ci1LiNLCJpv9THeGKz0gHlNruj+swPxxUndS1xgz0wqtvLbUW24njudCn0/rLFS+vq9TqBTFioBNOl5vMXnneJN0q4vxOXOvk3D7DoOqMZAssud8HP6drnK+o7eK5fjpdKsE2fr7YBO7h2ATu4dgE7uHYBO7h2ATu4VgI3K+P5ZQANn6+VFdX2wTuydgE7uHYBO7h2ATu4dgE7uHYBO7h2ATu4fw0ga+3U1OnxPshy/gKIhBWHhONop51F5p4C4rfLOf36mOc9RiLv9VY1u2cKPgYl5Bg3M3m/73ltaobKPzLBQKfDjCN2yQhIrZ8BX4BUowlCy4eY/0RObPEfNL6REEjJesOQlSsZv7qbqZrAl9vR/H3cj4pL+dAUSFlpxrFV23St6whYtA5yspk+I9zleZPFpN2x/CGxYznp/euZruYUv8WmIbEuxmaybwrF5axqDWT+SnFuL+QTpbxBN0CER4v4lsWly0hsFc1e17NQzcypuVMMSUEGCKnDA5m8YKxRi4r4hwzqVxwkKwQ8+kcxbqX4S2jEH96VBS+PJH5J32IDDR6DmIG+sF5BLxQzpCnA/A2zALMyGeXEzlMv3jH6JrAVLD95XwU/kOp35oOrxjFIWiuIOPFePIGJ3Ho9TDU71oXWMyennTdMLO6NURQyZKgrk6HrxNYey3qc2z/YybKhW+wcJhuOj4Rim4im8Us9WEylP1k0KzUj24UQTWSWK4PoEEvB1wczabyO5FLamMwiaGaDGygc4GVRcv4dUo7i5LDoGwDBzqiWDReDv0aOZy8DfXzS5jkXMX2tBLcExYQ5ADujwYz3BDy947RRYF1mD1UHdcbyU+MYt2wDeTYLetU4NSHby6e9W26EsLGFH0gDBElNO4qWQXR1LwUyvbR+1h8YT4JRdoNlQ0oMISnM8RM0oQlsDynIa5TZwKrP0tn3JyvmJu3kYhBaji1gZiDI8hKDqClII3XLkaxYbYm6sulvUtY0m85Bc/posDcebom8MVqCr8SAzwbOZyRznehmjhHxvENdNPkd2aiJfEGG8LNWOOT1DDWPWJN4Gx8jaOdarGeIbRcP8f6aTM5G3uQRe3pPPP2g2xcG4DynCHMmaIok/VEmViVrpck6wIL81x/Htxr03hw6TnCwnwYoF9niqgiNNFRx+rT7jRdE/hMPkkitCuakDm6OEfuIbMJay2nZXSEvoFzM4E7i2tkjGm0FkHnAtdsmkr4peVUS3F/q9m+NI8BscuJeBhECKDRf/wY3GRQqSJsRyELW0Uk1M48hTTo68KyTEbr4xVrGD77DZIfuKANhScyey48l8DvtfOmm2QOEePxZyOwDm3cJJk+lEw79UfSmLG0gqC120gZJ7+pwJ2WNi3Wt7FmojWRUIbvXcDooxFUrw1Ddiabcc//QJrUmNJvKMVSSuifTnJzLupF6YwsimfyVk3YHXNuHevXOBReuxSGB2ddmF2z/YXAWa7s3zJNG2XNEimw1sWEu6AES4hQN6HEl7TjPWwEA8KWsz9WW3eIUDXP5xL4zl4i/t8dFri1kJhROwjUxUgSoWtmK8n6WxzDRQS0pb/g/b/NQbE0lBVuGzm6yBA5TVmyjJANPry3Yxot62ayfthOUr6PIUaZZFFViOqheKJR28JqCTYOFdSZidYiBH7xGC6DzVvfRog2QJAmilx30TUTLTiVTciffiBQmUfLgr0M2bCAlpWFJIuYgwJrdbBR+Boh3vxvrAdz1CGCOiqmmQksxSKqIlkXu0gsvwQ5Iv5gYz4zxhcS9udH2PzityQaBYzm622ETM6mRlyDiKzm2M5V3+W8/3A24YVuFtchzj0oyazxeFO6IPBrkJIYbGWmAA2iDbCiV9JdILDUYFmA4pUNuL82VdOK9lOhdJRLZlrZ2Ej9mSpqzlZwuDCfwrNqKbZQkFlswZ/UTTIXWJTa11wpkgJMalr1qd/YMzxhn2n49usqFBdhwGC5FHtJ/XUhe84Oxf/7ZTzTFYGFQH88ZgjepWzA4QXjaxNxHFMYIAJsWRNY1zA9lcv8I66mQhundRKQ807RpRKs/CCegLIIyt/wYY9RN6ksNYgZO7XhYb1GEPToCNwb8zjgtob3F4wwCV5l1fyaYXUb8aDX++gjhkrxi/eN1QaqVLHnhSCSvo+jaH8s3r3gxAe5EBKFv7yBzTGZuMSPYNMHnqQ7buXwU9uILO+8CjkQaibwkd/rS5dl26KTxp82OJbek7AsndHbHjStiy3SZAxw1GTEO02XBBalQdkqx0E8NON+cKsKZS+5iZCWD0KDVfHMsLaNFJ62OYlvxx2WAlKCPf6v7GP/dDklr8cSs+8CdDxK2t82EDnYWKgKVozPJ6hkLAfmqEheWM2MoxHkDM7WNLI62oWLvuYk2t8WjaSfInDjMdavK6Zeu1hTlk+lo1nVdKGcPafkRl0oN8IWxRLUDQW5awLrMRPYCpYPQoN48LffTaomI2wmNS+JaKdGb5ikt2fzWf/d78k5mAQZE4k5M42CraM48EwaLu/sZK4snxkvQ2aOJ+tjKpi7JYDThXICH7/AgYx0Vhz1JGt/OhEUEz8nE+Uza0xfcwqB0y4T+bjmWkSftSZs560F1nG9ndN7X2Z6morE/G3MMt7GzCp1J/9Ugc1LpznmJVh6K/QiZJp0fRrYHjOT9c4J7F8TofmAoD7H5jkzST3RDr4JHM2LwqVoGeFnoilaNJATBedwD3+U+oyZTN5rT+TSFSz+w1BcdJbneiOFqQuIL/EkfVc6EaIvK0Q4+GuOJ4/SbgR9TGISdi6w+tQ2npmzhUu/iiLtT3GWHxXuXoE1gSXV4kZNX8waEGYbuUVwRhHoUd3r5kEbrW2jVKlwkJu1vLsYXNKCW+ynVrdrw8V3BdG4VCOzWne2o1SBQ2fBN0WQzVaZ5XvvbuA2S7CNnxs2gXs4NoF7ODaBezg2gXs4NoF7ODaBezg2gXs4NoF7ODaBezg2gXs4NoF7ODaBezg2gXs4/0SBq9mzoZEgE98f8QmvmvxcNUEWTlpamivYc0JOZIi10f+NnD5ymUGhQ60PbDuVR0bDr1lk7nZyvZrtGVUEJkTg3dlnzx7CbQksvte2dFjx3xFYGb4jEB58msHmDZQVKhmuHaaidzI7lc3oP7lxSBpjZYXWY8QHZTNk104WPqRP1SI+uh9mkm5AnjHSQMGpZBBMpK/he7I4b8Q38YxbB2Hhxl4H3Tds5l9JlwWueTeWZ3bJ8HWoombYGopWiYHvWq5XkzF9B/7vrCHI7IO+GMKT6pxFSuDnrJjzDXPFQLOydGY0JkgjNxR7FzDhQgLHEwzjmc1RFGSTNziahf5mH/47Fbidmk0xhBQFkDXbk7Pv5/KF72xmPWyPjCoylh7Df9VsAluPkZrRQMSqqfjayfEe14kr6M+YrgksXDCjG3ilMAH/Xo1sj55KzcISUh7XrBYixaiWU2A2HKd+dzyT3zqGws4Vl36aYazSQPDWRhQdDsx96yC+uwPJaNW4wuiQ3Ecc8oh5PpfT+lQdwWT+LQHN2DjrAit2L2B09kA25iUx0k6NsmA185ujeC/KgU/WpXF42HJStO6gn6TFUjZxH2njrFilHkDXBL7ZCMPr5ayIKCEifwn+FkNXblGCn61i/uO5uGdE4U8Fm1+qYORbUUzqsgOYdYHFGKv6S87wl5mMy3PQD5yzhq1I6CgAAAPgSURBVNXB9j2ILgksSujoE1FWBRa/k+RZvDfVeuV1szp42oUljE6RkVa6gch+hcQEVbDwsyX4a/eVLICZH1HEqm1MUlVoh6UaMoVmH1MzK67NJnAXBOboah7cG6Bx8pIcuoJ48+G9vBdewfwZVSzaH8egkmyStpWgHjKVxYnT0FSXwlkrnu2tzgywa+TsSTXufm706VCikHky/LsKlPeD+3MHSfu3bEZvfoij2nN0jrHvrgrFBTUObs70kZaN/Xe1Ap+KNhkZaY51l9WeQ5dKMNcrWBGUhuyNLBYNOkb884WE5W3Ad/dMNj2aQ5ZDJiNes2fj2ihcytJ55i9jKZJaxWIcdTwtr2xgloeRia7LY8bqBgIn/p5Ez8OEfxXNew4pFuOprZdgYw/ATky0FkngdQ0G9xMrXG1swGXR/+8CCy4Wk/FaLoWtnsxamMCswcXMeFFFWl4UNa+OYvtonR+S8NnJxH3XBiKdNROlFF7U1HX19xs1pnTzYQjvwWc+xmFQBe5LDpKoc2brEl0QuCSAjVHCf9g6Vv2hehBdK8FWKEuZSmH4XlL8ofDlURz+g87bweB1N6ujnJKzwlu6iu2JJbinLCDoSjEr3oWFicH4S42pdvJfDCT+61iKCuPw1p1AJ9Dbl/VTLIjSFvQnI68KybX0Y2Z1IrD6G835JS++i8EmQhunmcxU0MP4aQKfzyU8w5lda8OkvrCp45a5wA2UbFhN/W/SmTUM1CdziT87io1TfbQe8cLvOIh49XIq3o4weZslBDY226bnseJ5qEMMLFep9YuSo3XdbJO62DJNxgBn+S3q/58fP0FgIUgsZ+fu1ZtTxe5YJnyXwPHEEWbTFoH6RCYhzxfjPm82yaFyNs3JxP3PBlNcs20mIUcfZZbyMC1m0xX9ZIH1U04IVJwoKEbtZ9rXlubHUPoYdaFGMGtVBMO1Sz2F2xf4VDbhOx/l/dfHGnL79XNsfj6WPY5jGfB1Bd5JO0kLMmrYqKrZ/GIMqZ+3g1swKauWEDlKRpnwDvwqiP1b4/C/lEv45Hz8tVNBCITAIUa+vBY+vJ0JrEPdSEnGAmKKAsgpWGLylk0y/1/Hdavz9d3AbQss+Q/ZW/NNEr46SslXWLdOWZbJ9ORCLg3wJOK5BOb+YSgDvj/GuuxcSj77CuX4NexfEYyL9gWJ8mQ2MS98TsT726SujlSCzaZb6GN0/JsJrChYxoRlxTiEJrFxleVHBZvAd4Lr7ag77JFZZAaxrhNHsM7SrSE5W6uRWas7xTq1fefObq0qFNdluHTmINZDuO0SbOPnhU3gHo5N4B6OTeAejhD4fwHJjPFPeHDWGAAAAABJRU5ErkJggg==",
+    alt: "第一步：切換計算工具",
+    title: "第一步：切換計算工具",
+    html: `<div class="guide-desc">點擊左上角下拉選單可切換三種計算功能：
+      <ul>
+        <li><b>加權分數計算</b>：算學期、段考加權平均</li>
+        <li><b>科目成績計算</b>：有高二自然科模式計算，及推估段考分數</li>
+        <li><b>%數計算</b>：推估國苑有效繁星比序人數 <b>305</b> 左右</li>
+      </ul>
+    </div>`
+  },
+  {
+    img: "data:image/png;base64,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",
+    alt: "第二步：依情況切換段考／學期計算模式",
+    title: "第二步：依情況切換段考／學期計算模式",
+    html: `<div class="guide-desc">在「加權分數計算」頁面右上角，可依情況切換計算模式：
+      <ul>
+        <li><b>段考</b>：僅計入有考段考的科目學分</li>
+        <li><b>學期</b>：計入全學期所有科目與藝能／選修學分</li>
+      </ul>
+    </div>`
+  },
+  {
+    img: "data:image/png;base64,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",
+    alt: "第三步：開啟目標估算",
+    title: "第三步：開啟「目標估算」",
+    html: `<div class="guide-desc">若要計算達到總分數時，<b>未填數值要多少才達標</b>，請開啟該開關。
+      <div class="guide-sub">💡 例如：估算第三次段考要多少，科目學期成績才及格（60 分）！</div>
+    </div>`
+  }
+];
+let guideIdx = 0;
+
+function renderGuideStep(){
+  const s = GUIDE_STEPS[guideIdx];
+  [0,1,2].forEach(i => $('gDot'+i).classList.toggle('on', i <= guideIdx));
+  $('guideBody').innerHTML = `
+    <div class="guide-img-box"><img src="${s.img}" alt="${s.alt}"></div>
+    <div class="guide-step-title">${s.title}</div>
+    ${s.html}
+  `;
+  $('guidePrevBtn').style.display = guideIdx > 0 ? 'inline-flex' : 'none';
+  $('guideNextBtn').textContent = guideIdx < GUIDE_STEPS.length - 1 ? '下一步' : '完成';
+}
+
+function openGuideModal(startIdx = 0){
+  guideIdx = startIdx;
+  renderGuideStep();
+  $('guideModal').classList.add('show');
+}
+
+function closeGuideModal(neverShow = false){
+  if(neverShow){
+    guideDismissed = true;
+    save();
+  }
+  $('guideModal').classList.remove('show');
+}
+
+$('helpBtn').addEventListener('click', ()=> openGuideModal(0));
+$('guideClose').addEventListener('click', ()=> closeGuideModal(false));
+$('guideNeverBtn').addEventListener('click', ()=> closeGuideModal(true));
+$('guidePrevBtn').addEventListener('click', ()=>{
+  if(guideIdx > 0){ guideIdx--; renderGuideStep(); }
+});
+$('guideNextBtn').addEventListener('click', ()=>{
+  if(guideIdx < GUIDE_STEPS.length - 1){
+    guideIdx++;
+    renderGuideStep();
+  }else{
+    closeGuideModal(true);
+  }
+});
+$('guideModal').addEventListener('click', e=>{
+  if(e.target === $('guideModal')) closeGuideModal(false);
+});
+
 document.addEventListener('keydown', e=>{
-  if(e.key === 'Escape' && $('favModal').classList.contains('show')) closeFavModal();
+  if(e.key === 'Escape'){
+    if($('favModal').classList.contains('show')) closeFavModal();
+    if($('guideModal').classList.contains('show')) closeGuideModal(false);
+  }
 });
 
 /* ===== 啟動 ===== */
 renderSelect();
 renderAll();
+if(!guideDismissed) openGuideModal(0);
 </script>
 </body>
 </html>
