@@ -905,14 +905,14 @@ function renderPercentList(){
   </div>`;
 
   html += `
-    <div class="row rank-row" data-rk="pnum">
-      <div class="name">總人數<span class="cr">全校/類組</span></div>
+   <div class="row rank-row" data-rk="pnum">
+      <div class="name">總人數</div>
       <div class="share" id="pnumShare"></div>
       <input class="score" type="number" inputmode="numeric" min="1" step="1"
         placeholder="人數" value="${rankData.pnum}" aria-label="總人數">
     </div>
     <div class="row rank-row" data-rk="rank" id="rankInputRow">
-      <div class="name">排名<span class="cr">校排/組排</span></div>
+      <div class="name">排名</div>
       <div class="share" id="rankShare"></div>
       <input class="score" type="number" inputmode="numeric" min="1" step="1"
         placeholder="名次" value="${rankData.rank}" aria-label="排名">
