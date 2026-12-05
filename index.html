@@ -148,10 +148,28 @@
   .meta{font-size:12px;color:var(--muted);line-height:1.5;text-align:right}
   .meta .warn{color:var(--warn)}
   .meta .req-score{font-size:14px;font-weight:700}
-  .actions{margin-top:8px;text-align:right}
+  .actions{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
   .ghost{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:0 12px;min-height:32px;border-radius:8px;
-    font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation}
+    font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
   .ghost:hover{color:var(--bad);border-color:var(--bad)}
+  .ghost.fav{color:#b45309;font-weight:700;border-color:#fcd34d;background:#fffbeb}
+  .ghost.fav:hover{color:#92400e;border-color:#f59e0b;background:#fef3c7}
+  .ghost.fav.saved{color:#92400e;border-color:#f59e0b;background:#fef3c7;font-weight:700}
+
+  /* 收藏指引彈窗 */
+  .modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal-mask.show{display:flex}
+  .modal-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:380px;width:100%;padding:16px 18px;box-shadow:0 16px 36px rgba(15,23,42,.24)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .modal-title{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .modal-close{border:0;background:transparent;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:6px}
+  .modal-close:hover{background:#f1f5f9;color:var(--ink)}
+  .modal-body{font-size:13.5px;color:#334155;line-height:1.6}
+  .kbd{display:inline-block;padding:1px 6px;font-size:12px;font-weight:600;color:var(--ink);background:#f1f5f9;border:1px solid #cbd5e1;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .modal-tip{margin-top:8px;padding:8px 10px;background:var(--brand-soft);border-radius:8px;font-size:12px;color:#1e40af;line-height:1.5}
+  .modal-foot{margin-top:12px;display:flex;justify-content:flex-end;gap:8px}
+  .btn-primary{border:0;background:var(--brand);color:#fff;padding:0 14px;height:34px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .btn-primary:hover{background:#1d4ed8}
 
   /* ===== 手機版 ===== */
   @media (max-width:600px){
@@ -214,7 +232,10 @@
 
   <div class="card" id="list"></div>
 
-  <div class="actions"><button class="ghost" id="clear">清除本頁分數</button></div>
+  <div class="actions">
+    <button class="ghost fav" id="favBtn" title="將此工具加入書籤或主畫面">⭐ 收藏網頁</button>
+    <button class="ghost" id="clear">清除本頁分數</button>
+  </div>
 
   <div class="sum">
     <div class="avg" id="avgBox"><small id="avgLabel">加權平均</small><span id="avg">—</span></div>
@@ -223,6 +244,21 @@
       <input class="target-input" id="targetInput" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="輸入目標">
     </div>
     <div class="meta" id="meta"></div>
+  </div>
+</div>
+
+<!-- 收藏網頁指引彈窗 -->
+<div class="modal-mask" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="favModalTitle">⭐ 收藏此計算工具</div>
+      <button class="modal-close" id="favClose" aria-label="關閉">&times;</button>
+    </div>
+    <div class="modal-body" id="favModalBody"></div>
+    <div class="modal-foot">
+      <button class="ghost" id="favCopyBtn" style="display:none">複製網址</button>
+      <button class="btn-primary" id="favOkBtn">我知道了</button>
+    </div>
   </div>
 </div>
 
@@ -242,19 +278,19 @@ const GRADES = [
     S('社會組必選修(1)',2),S('社會組必選修(2)',2),S('音樂',1),S('家政',1)
   ]},
   { id:'g3b', name:'高三上(二類)', subjects:[
-    S('國文',4,1),S('英文',4,1),S('數甲',4,1),
-    S('選修物理(1)',2,1),S('選修物理(2)',2,1),S('選修化學(1)',2,1),S('選修化學(2)',2,1),
+    S('國文',4,1),S('英文',2,1),S('數甲',4,1),
+    S('選修物理-波動光聲音',2,1),S('選修物理-電磁',1,1),S('選修化學(1)',2,1),S('選修化學(2)',1,1),
     S('體育',2),S('未來進路與生涯進路',2),S('進階程式設計',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣自由選',2),
     S('藝術生活',1),S('音樂',1)
   ]},
   { id:'g3c', name:'高三上(三類)', subjects:[
-    S('國文',4,1),S('英文',4,1),S('數甲',4,1),
-    S('選修生物(1)',2,1),S('選修生物(2)',2,1),S('選修化學(1)',2,1),S('選修化學(2)',2,1),
-    S('體育',2),S('未來進路與生涯進路',2),S('安全教育與傷害防護',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣與補強自由選',2),
-    S('藝術生活',1),S('音樂',1)
+    S('國文',4,1),S('英文',2,1),S('數甲',4,1),
+    S('選修生物(1)',2,1),S('選修生物(2)',2,1),S('選修化學(1)',2,1),S('選修化學(2)',1,1),
+    S('體育',2),S('未來進路與生涯進路',2),S('英文作文',2),S('藝能加深加廣',2),S('加深加廣與補強自由選',2),
+    S('安全教育與傷害防護',1),S('藝術生活',1),S('音樂',1)
   ]},
   { id:'g3a', name:'高三上(一類)', subjects:[
-    S('國文',4,1),S('英文',4,1),S('數乙',4,1),
+    S('國文',4,1),S('英文',2,1),S('數乙',4,1),
     S('選修歷史',3,1),S('選修地理',3,1),S('選修公民',3,1),
     S('體育',2),S('未來進路與生涯進路',2),S('英文作文',2),S('藝能加深加廣',2),S('科技應用專題',1),
     S('藝術生活',1),S('音樂',1)
@@ -288,6 +324,9 @@ let rankData = { pnum:'', rank:'' };
 let rankEst = false;
 let rankTarget = '';
 
+// 收藏狀態
+let isFav = false;
+
 const KEY = 'weighted_score_v7';
 
 /* ===== 儲存（localStorage + Cookie 備援）===== */
@@ -304,7 +343,7 @@ function setCookie(v){
   }catch(e){}
 }
 function save(){
-  const payload = { pageMode, state, targetMap, curId, examMode, estMode, natMode, subEst, subScores, subTarget, rankData, rankEst, rankTarget };
+  const payload = { pageMode, state, targetMap, curId, examMode, estMode, natMode, subEst, subScores, subTarget, rankData, rankEst, rankTarget, isFav };
   const str = JSON.stringify(payload);
   try{ localStorage.setItem(KEY, str); }catch(e){}
   if(str.length < 3800) setCookie(str);
@@ -330,6 +369,7 @@ function load(){
     if(saved.rankData) rankData = Object.assign({pnum:'',rank:''}, saved.rankData);
     if(typeof saved.rankEst === 'boolean') rankEst = saved.rankEst;
     if(typeof saved.rankTarget === 'string') rankTarget = saved.rankTarget;
+    if(typeof saved.isFav === 'boolean') isFav = saved.isFav;
   }
 }
 load();
@@ -383,6 +423,46 @@ const sig = ()=>visible().map(s=>s.n).join('|');
 /* ===== UI 控制 ===== */
 const $ = id=>document.getElementById(id);
 const fmt = (x,d)=>Number(x).toFixed(d);
+
+function syncFavBtn(){
+  const btn = $('favBtn');
+  btn.classList.toggle('saved', isFav);
+  btn.textContent = isFav ? '⭐ 已收藏' : '⭐ 收藏網頁';
+}
+
+function openFavModal(){
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isMac = /Mac/i.test(navigator.platform || '');
+  const isHttp = /^https?:$/i.test(location.protocol);
+
+  let html = '';
+  if(isIOS){
+    html = `<div>1. 點擊瀏覽器底部（或右上角）的 <b>「分享」圖示 ⍗</b></div>
+            <div>2. 往下滑選擇 <b>「加入主畫面」</b> 或 <b>「加入書籤」</b>，即可像 App 一樣一鍵開啟！</div>`;
+  }else if(isAndroid){
+    html = `<div>1. 點擊瀏覽器右上角的 <b>「⋮」選單</b></div>
+            <div>2. 點選 <b>「☆ 加入書籤」</b> 或 <b>「加到主畫面」</b> 即可隨時快速開啟。</div>`;
+  }else{
+    const shortcut = isMac ? '<span class="kbd">⌘ Command</span> + <span class="kbd">D</span>' : '<span class="kbd">Ctrl</span> + <span class="kbd">D</span>';
+    html = `<div>請按鍵盤快捷鍵 ${shortcut}，或點擊網址列右側的 <b>「☆」星號</b>，即可將本工具加入瀏覽器書籤列！</div>`;
+  }
+
+  if(!isHttp){
+    html += `<div class="modal-tip">💡 目前是從本機檔案開啟，加入書籤後只要不移動檔案位置就能直接開啟；輸入的分數都會自動保存在瀏覽器中。</div>`;
+  }else{
+    html += `<div class="modal-tip">💡 收藏後每次開啟都會自動保留你上次輸入的年級與分數紀錄。</div>`;
+  }
+
+  $('favModalBody').innerHTML = html;
+  $('favCopyBtn').style.display = isHttp && navigator.clipboard ? 'inline-flex' : 'none';
+  $('favModal').classList.add('show');
+}
+
+function closeFavModal(){
+  $('favModal').classList.remove('show');
+}
 
 function renderSelect(){
   $('gradeSelect').innerHTML = GRADES.map(g=>
@@ -725,7 +805,6 @@ function updateSubject(){
 }
 
 /* ===== 頁面三：%數計算（繁星排名百分比試算）===== */
-// 繁星推薦規則：名次百分比 = ceil(名次 / 總人數 * 100)，若名次重疊取最有利名次；並可反推該百分比之名次區間
 function calcRankInfo(pnum, rank){
   const exact = (rank / pnum) * 100;
   const pct = Math.min(100, Math.max(1, Math.ceil(exact - 1e-9)));
@@ -791,7 +870,6 @@ function updatePercent(){
   pInput.classList.toggle('bad', pRaw !== '' && !pValid);
   rInput.classList.toggle('bad', !rankEst && rRaw !== '' && !rValid);
 
-  // 目標反推模式下，排名欄位變為唯讀提示或選填對照
   rRow.classList.toggle('off', rankEst);
   rInput.disabled = rankEst;
   rInput.classList.toggle('est-target', rankEst);
@@ -847,7 +925,6 @@ function updatePercent(){
     }
   }
 
-  // 顯示常見繁星門檻速查表（當總人數有效時）
   const tierArea = $('tierArea');
   if(pValid){
     const milestones = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50];
@@ -875,6 +952,7 @@ function updatePercent(){
 
 function renderAll(){
   syncHeaderAndFooter();
+  syncFavBtn();
   if(pageMode === 'weighted') renderWeightedList();
   else if(pageMode === 'subject') renderSubjectList();
   else renderPercentList();
@@ -970,6 +1048,31 @@ $('clear').addEventListener('click', ()=>{
     $('targetInput').value = '';
     renderPercentList();
   }
+});
+
+/* 收藏網頁按鈕與彈窗事件 */
+$('favBtn').addEventListener('click', ()=>{
+  isFav = true;
+  syncFavBtn();
+  save();
+  openFavModal();
+});
+$('favClose').addEventListener('click', closeFavModal);
+$('favOkBtn').addEventListener('click', closeFavModal);
+$('favModal').addEventListener('click', e=>{
+  if(e.target === $('favModal')) closeFavModal();
+});
+$('favCopyBtn').addEventListener('click', async ()=>{
+  try{
+    await navigator.clipboard.writeText(location.href);
+    const btn = $('favCopyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ 已複製網址';
+    setTimeout(()=>{ btn.textContent = orig; }, 1800);
+  }catch(e){}
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && $('favModal').classList.contains('show')) closeFavModal();
 });
 
 /* ===== 啟動 ===== */
